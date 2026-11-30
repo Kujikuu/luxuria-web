@@ -5,12 +5,28 @@ import { Text } from '@/components/Typography';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslations } from '@/hooks/useLocalization';
 import AppLayout from '@/layouts/app-layout';
 import { Head, useForm } from '@inertiajs/react';
+import { BuildingsIcon, ChartLineUpIcon, ChatCircleDotsIcon, HandshakeIcon, type Icon } from '@phosphor-icons/react';
 import { FormEventHandler } from 'react';
+
+type RequestType = 'broker' | 'investor' | 'project_owner' | 'other';
+
+interface RequestTypeOption {
+    value: RequestType;
+    icon: Icon;
+    titleKey: string;
+    subtitleKey: string;
+}
+
+const REQUEST_TYPE_OPTIONS: RequestTypeOption[] = [
+    { value: 'broker', icon: HandshakeIcon, titleKey: 'contact_type_broker', subtitleKey: 'contact_type_broker_desc' },
+    { value: 'investor', icon: ChartLineUpIcon, titleKey: 'contact_type_investor', subtitleKey: 'contact_type_investor_desc' },
+    { value: 'project_owner', icon: BuildingsIcon, titleKey: 'contact_type_project_owner', subtitleKey: 'contact_type_project_owner_desc' },
+    { value: 'other', icon: ChatCircleDotsIcon, titleKey: 'contact_type_other', subtitleKey: 'contact_type_other_desc' },
+];
 
 interface FaqItem {
     id: number;
@@ -93,26 +109,44 @@ export default function Contact({ success, faqs }: ContactProps) {
                         </div>
                     )}
 
-                    {/* Request Select */}
-                    <div className="grid w-full items-center gap-3">
-                        <Label htmlFor="request_type">{t('contact_lead_type')}</Label>
-                        <Select name="request_type" required value={data.request_type} onValueChange={(value) => setData('request_type', value)}>
-                            <SelectTrigger id="request_type" aria-invalid={Boolean(errors.request_type)} className="w-full">
-                                <SelectValue placeholder={t('contact_lead_type_placeholder')} />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="broker">{t('contact_type_broker')}</SelectItem>
-                                <SelectItem value="investor">{t('contact_type_investor')}</SelectItem>
-                                <SelectItem value="project_owner">{t('contact_type_project_owner')}</SelectItem>
-                                <SelectItem value="other">{t('contact_type_other')}</SelectItem>
-                            </SelectContent>
-                        </Select>
+                    {/* Request Type Cards */}
+                    <fieldset className="grid w-full gap-3" aria-invalid={Boolean(errors.request_type)}>
+                        <legend className="mb-3 text-sm leading-none font-medium select-none">{t('contact_lead_type')}</legend>
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            {REQUEST_TYPE_OPTIONS.map(({ value, icon: Icon, titleKey, subtitleKey }) => (
+                                <label
+                                    key={value}
+                                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-ui-3 bg-ui-1 p-3 text-start transition-colors hover:border-primary/40 has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40"
+                                >
+                                    <input
+                                        type="radio"
+                                        name="request_type"
+                                        value={value}
+                                        required
+                                        checked={data.request_type === value}
+                                        onChange={() => setData('request_type', value)}
+                                        className="sr-only"
+                                    />
+                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-primary/10">
+                                        <Icon size={22} className="text-accent-primary" aria-hidden="true" />
+                                    </span>
+                                    <span className="flex min-w-0 flex-col gap-0.5">
+                                        <Text variant="bodyBold" className="text-text-primary">
+                                            {t(titleKey)}
+                                        </Text>
+                                        <Text variant="bodySmall" className="text-text-secondary">
+                                            {t(subtitleKey)}
+                                        </Text>
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
                         {errors.request_type && (
                             <Text variant="bodySmall" className="text-red-500">
                                 {errors.request_type}
                             </Text>
                         )}
-                    </div>
+                    </fieldset>
 
                     {/* Name inputs */}
                     <div className="flex w-full flex-col gap-6 sm:flex-row">

@@ -33,10 +33,9 @@ export default function Header({ section = 'hero', color = 'white' }: HeaderProp
     const { getLocalizedPath } = useLocale();
 
     const navigationItems = [
-        { href: '/properties', label: t('properties') },
-        { href: '/ventra', label: t('ventra') },
-        { href: '/blog', label: t('blog') },
         { href: '/about', label: t('about') },
+        { href: '/properties', label: t('properties') },
+        { href: '/blog', label: t('blog') },
         { href: '/contact', label: t('contact') },
     ];
 

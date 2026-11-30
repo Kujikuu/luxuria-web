@@ -9,34 +9,34 @@ beforeEach(function () {
     config()->set('services.dealio.api_token', 'test-token');
 });
 
-it('renders the Dealio listing page', function () {
-    $this->get('/dealio')
+it('renders the Ventra listing page', function () {
+    $this->get('/ventra')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('Dealio/Index')
+            ->component('Ventra/Index')
             ->where('translations.pages.dealio_header', __('pages.dealio_header'))
             ->where('translations.components.dealio_listing_error', __('components.dealio_listing_error')));
 });
 
-it('renders the localized Dealio listing page', function () {
-    $this->get('/ar/dealio')
+it('renders the localized Ventra listing page', function () {
+    $this->get('/ar/ventra')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('Dealio/Index'));
+        ->assertInertia(fn (Assert $page) => $page->component('Ventra/Index'));
 });
 
-it('renders the Dealio detail page with the slug prop', function () {
-    $this->get('/dealio/riyadh-villas')
+it('renders the Ventra detail page with the slug prop', function () {
+    $this->get('/ventra/riyadh-villas')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('Dealio/Show')
+            ->component('Ventra/Show')
             ->where('slug', 'riyadh-villas'));
 });
 
-it('renders the localized Dealio detail page with the slug prop', function () {
-    $this->get('/ar/dealio/riyadh-villas')
+it('renders the localized Ventra detail page with the slug prop', function () {
+    $this->get('/ar/ventra/riyadh-villas')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('Dealio/Show')
+            ->component('Ventra/Show')
             ->where('slug', 'riyadh-villas'));
 });
 
@@ -54,7 +54,7 @@ it('always scopes opportunity listing requests to real estate', function () {
     Http::assertSent(function (HttpRequest $request): bool {
         parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
 
-        return $request->url() === 'https://ventra.test/api/v1/opportunities?type=equity&industry%5B0%5D=real-estate'
+        return $request->url() === 'https://dealio.test/api/v1/opportunities?type=equity&industry%5B0%5D=real-estate'
             || (($query['industry'][0] ?? null) === 'real-estate' && ($query['type'] ?? null) === 'equity');
     });
 });
@@ -76,7 +76,7 @@ it('does not expose non real estate opportunity details', function () {
 
 it('forwards valid lead submissions to Ventra', function () {
     Http::fake([
-        'ventra.test/api/v1/leads' => Http::response(['message' => 'Created'], 201),
+        'dealio.test/api/v1/leads' => Http::response(['message' => 'Created'], 201),
     ]);
 
     $this->postJson('/api/ventra/leads', [
@@ -93,7 +93,7 @@ it('forwards valid lead submissions to Ventra', function () {
         && $request['name'] === 'Sara Investor');
 });
 
-it('validates lead submissions before forwarding to Dealio', function () {
+it('validates lead submissions before forwarding to Ventra', function () {
     Http::fake();
 
     $this->postJson('/api/ventra/leads', [
