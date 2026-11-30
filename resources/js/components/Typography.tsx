@@ -32,22 +32,22 @@ interface VariantConfig {
 const VARIANT_CONFIGS: Record<TextVariant, VariantConfig> = {
     heading1: {
         sizes: { lg: 66, md: 60, sm: 40 },
-        weight: "font-semibold",
+        weight: "font-serif font-normal",
         leading: "leading-tight"
     },
     heading2: {
         sizes: { lg: 52, md: 42, sm: 28 },
-        weight: "font-semibold",
+        weight: "font-serif font-normal",
         leading: "leading-tight"
     },
     heading3: {
         sizes: { lg: 32, md: 24, sm: 20 },
-        weight: "font-semibold",
+        weight: "font-serif font-normal",
         leading: "leading-tight"
     },
     heading4: {
         sizes: { lg: 22, md: 20, sm: 20 },
-        weight: "font-semibold",
+        weight: "font-serif font-normal",
         leading: "leading-tight"
     },
     bodyLarge: {
