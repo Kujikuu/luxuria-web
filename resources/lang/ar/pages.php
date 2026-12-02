@@ -246,7 +246,7 @@ return [
     'contact_type_other_desc' => 'استفسارات عامة ودعم',
     'contact_last_name' => 'اسم العائلة',
     'contact_phone_help' => 'أدخل رقم جوال سعودي أو رقمًا دوليًا مع رمز الدولة.',
-    'contact_lead_consent' => 'أوافق على التواصل معي بشأن طلبي ومشاركة بياناتي مع Sniper Hub بعد مراجعة لوكسوريا للطلب.',
+    'contact_lead_consent' => 'أوافق على التواصل معي بشأن طلبي ومشاركة بياناتي مع Sniper Hub بعد مراجعة لكجريا للطلب.',
     'contact_lead_success' => 'شكرًا لك. استلمنا طلبك وهو بانتظار مراجعة فريقنا.',
     'contact_type_required' => 'يرجى اختيار صفة تواصل صحيحة.',
     'contact_first_name_required' => 'يرجى إدخال الاسم الأول.',

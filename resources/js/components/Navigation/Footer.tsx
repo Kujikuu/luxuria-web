@@ -50,9 +50,7 @@ export default function Footer() {
                         </div> */}
                         <div className="flex flex-col gap-4">
                             <Text variant='bodyBold' className="text-ui-1">{t('follow_us') || 'Follow Us'}</Text>
-                            <NavLink color="ui-1" href="#" target="_blank">Linkedin</NavLink>
-                            <NavLink color="ui-1" href="#" target="_blank">Instagram</NavLink>
-                            <NavLink color="ui-1" href="#" target="_blank">Twitter</NavLink>
+                            <NavLink color="ui-1" href="https://x.com/LuxuriaGlobal" target="_blank">X (Twitter)</NavLink>
                         </div>
                     </div>
                 </div>
