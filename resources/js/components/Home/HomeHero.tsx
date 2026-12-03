@@ -57,8 +57,8 @@ export default function HomeHero() {
                             className="absolute inset-0"
                         >
                             <img
-                                src="/assets/videos/hero-poster.jpg"
-                                srcSet="/assets/videos/hero-poster-mobile.jpg 960w, /assets/videos/hero-poster.jpg 1920w"
+                                src="/assets/videos/hero-poster.webp"
+                                srcSet="/assets/videos/hero-poster-mobile.webp 960w, /assets/videos/hero-poster.webp 1920w"
                                 sizes="100vw"
                                 alt=""
                                 fetchPriority="high"
@@ -66,8 +66,8 @@ export default function HomeHero() {
                             />
                             {src && (
                                 <video
+                                    key={src.mp4}
                                     ref={videoRef}
-                                    src={src}
                                     autoPlay
                                     muted
                                     loop
@@ -75,7 +75,10 @@ export default function HomeHero() {
                                     preload="auto"
                                     aria-hidden="true"
                                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${isPlaying ? 'opacity-100' : 'opacity-0'}`}
-                                />
+                                >
+                                    <source src={src.av1} type='video/webm; codecs="av01.0.08M.10"' />
+                                    <source src={src.mp4} type="video/mp4" />
+                                </video>
                             )}
                         </motion.div>
                         <div className="absolute inset-0 bg-gradient-to-b from-secondary/60 via-secondary/10 to-secondary/80" />

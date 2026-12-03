@@ -3,10 +3,15 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
 const MOBILE_QUERY = '(max-width: 767px)';
 
-export const HERO_VIDEO_SOURCES = {
-    desktop: '/assets/videos/hero-1080.mp4',
-    mobile: '/assets/videos/hero-720.mp4',
-} as const;
+export interface HeroVideoSource {
+    av1: string;
+    mp4: string;
+}
+
+export const HERO_VIDEO_SOURCES: Record<'desktop' | 'mobile', HeroVideoSource> = {
+    desktop: { av1: '/assets/videos/hero-1080.webm', mp4: '/assets/videos/hero-1080.mp4' },
+    mobile: { av1: '/assets/videos/hero-720.webm', mp4: '/assets/videos/hero-720.mp4' },
+};
 
 interface NetworkInformation {
     saveData?: boolean;
@@ -14,7 +19,7 @@ interface NetworkInformation {
 
 interface HeroVideoState {
     videoRef: RefObject<HTMLVideoElement | null>;
-    src: string | null;
+    src: HeroVideoSource | null;
     isPlaying: boolean;
     isMuted: boolean;
     progress: MotionValue<number>;
@@ -28,7 +33,7 @@ interface HeroVideoState {
 export function useHeroVideo(containerRef: RefObject<HTMLElement | null>): HeroVideoState {
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const prefersReducedMotion = useReducedMotion();
-    const [src, setSrc] = useState<string | null>(null);
+    const [src, setSrc] = useState<HeroVideoSource | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
     const progress = useMotionValue(0);
