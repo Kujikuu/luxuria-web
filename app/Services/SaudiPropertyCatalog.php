@@ -9,17 +9,21 @@ namespace App\Services;
  */
 class SaudiPropertyCatalog
 {
-    private const IMAGE_HILLSIDE_VILLA = 'https://framerusercontent.com/images/5rbBnU4EZudjdrSDJqFkv0L6wk.png?scale-down-to=512&width=2912&height=1664';
+    /** Folder on the public disk that holds catalog photos. */
+    public const IMAGE_DIRECTORY = 'property-images/catalog';
 
-    private const IMAGE_DUSK_VILLA = 'https://framerusercontent.com/images/rDUuK6TPTafFezTpUu0H4njdJ8.png?scale-down-to=1024&width=904&height=1200';
+    /**
+     * Where the committed source photos live, copied to the public disk on sync.
+     */
+    public static function sourceImagePath(string $file): string
+    {
+        return database_path('seeders/property-images/'.$file);
+    }
 
-    private const IMAGE_PALM_VILLA = 'https://framerusercontent.com/images/h47Rv2shExyEhkfIVA3PIrL5bY.png?scale-down-to=1024&width=960&height=1200';
-
-    private const IMAGE_COASTAL_RESIDENCES = 'https://framerusercontent.com/images/Oasrwz28dGKaQ476CQW1saXGo68.png?scale-down-to=1024&width=684&height=1200';
-
-    private const IMAGE_GARDEN_FACADE = 'https://framerusercontent.com/images/QSxpletV1pAh5fbUXfkmyftm2Kg.png?scale-down-to=1024&width=800&height=1200';
-
-    private const IMAGE_TOWER_FACADE = 'https://framerusercontent.com/images/wAdSPQGdzEABwWjwwWOqCZX5pQ.png?scale-down-to=1024&width=800&height=1200';
+    private static function image(string $slug): string
+    {
+        return self::IMAGE_DIRECTORY.'/'.$slug.'.webp';
+    }
 
     /**
      * @return list<array{
@@ -54,7 +58,7 @@ class SaudiPropertyCatalog
                 'price' => 11_500_000,
                 'property_location' => 'https://maps.google.com/?q=24.7652,46.6084',
                 'property_location_ar' => 'الرياض، حي حطين',
-                'images' => [self::IMAGE_HILLSIDE_VILLA, self::IMAGE_DUSK_VILLA],
+                'images' => [self::image('najdi-courtyard-villa-hittin')],
                 'advertising_license_number' => '7100418235',
                 'featured' => true,
                 'description' => '<h2>A modern take on Najdi living</h2><p>Set on a corner plot of 875 m² in Hittin, one of north Riyadh\'s most sought-after districts, this villa pairs clean lines with a shaded central courtyard inspired by traditional Najdi homes.</p><ul><li>6 bedrooms, each with its own bathroom</li><li>Separate majlis for men and women with a private guest entrance</li><li>Courtyard pool and landscaped garden with mature palms</li><li>Driver and maid quarters, garage for three cars</li></ul><p>Minutes from King Fahd Road and the Northern Ring Road, with quick access to Boulevard City.</p>',
@@ -71,7 +75,7 @@ class SaudiPropertyCatalog
                 'price' => 8_900_000,
                 'property_location' => 'https://maps.google.com/?q=24.8123,46.6147',
                 'property_location_ar' => 'الرياض، حي الملقا',
-                'images' => [self::IMAGE_DUSK_VILLA, self::IMAGE_HILLSIDE_VILLA],
+                'images' => [self::image('contemporary-family-villa-al-malqa')],
                 'advertising_license_number' => '7100527461',
                 'featured' => true,
                 'description' => '<h2>Quiet street, central location</h2><p>A newly built villa on a 620 m² plot in Al Malqa, close to King Salman Road and the international schools of north Riyadh.</p><ul><li>5 bedrooms including a master suite with dressing room</li><li>Double-height living room with floor-to-ceiling glazing</li><li>Rooftop terrace with outdoor kitchen</li><li>Smart home system and central air conditioning</li></ul><p>Delivered with a 10-year structural warranty and ready to move in.</p>',
@@ -88,7 +92,7 @@ class SaudiPropertyCatalog
                 'price' => 240_000,
                 'property_location' => 'https://maps.google.com/?q=24.7478,46.6421',
                 'property_location_ar' => 'الرياض، حي النخيل',
-                'images' => [self::IMAGE_GARDEN_FACADE, self::IMAGE_TOWER_FACADE],
+                'images' => [self::image('garden-apartment-al-nakheel')],
                 'advertising_license_number' => '7100634092',
                 'featured' => false,
                 'description' => '<h2>Furnished living near King Saud University</h2><p>A 230 m² ground-floor apartment with a private garden in a gated compound in Al Nakheel. Annual rent of SAR 240,000, payable in two installments.</p><ul><li>3 bedrooms and a maid\'s room</li><li>Fully furnished with fitted kitchen appliances</li><li>Shared pool, gym and children\'s play area</li><li>Two covered parking spaces</li></ul><p>Close to Riyadh Park and the King Abdullah Financial District.</p>',
@@ -105,7 +109,7 @@ class SaudiPropertyCatalog
                 'price' => 24_500_000,
                 'property_location' => 'https://maps.google.com/?q=24.7341,46.5752',
                 'property_location_ar' => 'الدرعية، على ضفاف وادي حنيفة',
-                'images' => [self::IMAGE_PALM_VILLA, self::IMAGE_HILLSIDE_VILLA],
+                'images' => [self::image('wadi-hanifah-estate-diriyah')],
                 'advertising_license_number' => '7100742318',
                 'featured' => true,
                 'description' => '<h2>Heritage setting, private grounds</h2><p>A 2,000 m² estate overlooking the palm groves of Wadi Hanifah, a short drive from At-Turaif and Al Bujairi. The facade uses mud-plaster tones and triangular openings drawn from Salmani architecture.</p><ul><li>7 bedrooms and a separate guest villa</li><li>Grand majlis opening onto a palm garden</li><li>Infinity pool facing the wadi</li><li>Stables with space for four horses</li></ul><blockquote>A rare freehold home in one of the Kingdom\'s most historic districts.</blockquote>',
@@ -122,7 +126,7 @@ class SaudiPropertyCatalog
                 'price' => 4_350_000,
                 'property_location' => 'https://maps.google.com/?q=24.7629,46.6402',
                 'property_location_ar' => 'الرياض، مركز الملك عبدالله المالي',
-                'images' => [self::IMAGE_TOWER_FACADE, self::IMAGE_COASTAL_RESIDENCES],
+                'images' => [self::image('high-floor-residence-kafd')],
                 'advertising_license_number' => '7100851674',
                 'featured' => true,
                 'description' => '<h2>City views from the financial district</h2><p>A 190 m² residence on the 28th floor of a serviced tower in King Abdullah Financial District, with views across north Riyadh.</p><ul><li>2 bedrooms plus a study</li><li>Concierge, valet parking and 24-hour security</li><li>Residents\' lounge, spa and lap pool</li><li>Direct walkway to the KAFD metro station</li></ul><p>Suited to owners who want a city base or a strong rental asset.</p>',
@@ -139,7 +143,7 @@ class SaudiPropertyCatalog
                 'price' => 46_000_000,
                 'property_location' => 'https://maps.google.com/?q=24.6948,46.6853',
                 'property_location_ar' => 'الرياض، حي العليا، طريق الملك فهد',
-                'images' => [self::IMAGE_GARDEN_FACADE, self::IMAGE_TOWER_FACADE],
+                'images' => [self::image('office-building-king-fahd-road-al-olaya')],
                 'advertising_license_number' => '7100963527',
                 'featured' => false,
                 'description' => '<h2>Fully leased commercial asset</h2><p>A seven-floor office building with 3,200 m² of built-up area on Riyadh\'s main business corridor, between Kingdom Centre and Al Faisaliah.</p><ol><li>100% occupancy with corporate tenants</li><li>Gross annual income of about SAR 3.4 million</li><li>Ground-floor retail facing King Fahd Road</li><li>Two basement parking levels</li></ol><p>Financial statements and lease schedule are available to qualified buyers.</p>',
@@ -156,7 +160,7 @@ class SaudiPropertyCatalog
                 'price' => 16_800_000,
                 'property_location' => 'https://maps.google.com/?q=21.5904,39.1081',
                 'property_location_ar' => 'جدة، حي الشاطئ',
-                'images' => [self::IMAGE_PALM_VILLA, self::IMAGE_COASTAL_RESIDENCES],
+                'images' => [self::image('seafront-villa-al-shati-jeddah')],
                 'advertising_license_number' => '7101074869',
                 'featured' => true,
                 'description' => '<h2>Living on the Jeddah Corniche</h2><p>A 1,150 m² villa in Al Shati, steps from the Corniche and close to the King Fahd Fountain, with open views of the Red Sea.</p><ul><li>6 bedrooms with sea-facing terraces</li><li>Outdoor pool deck with shaded seating</li><li>Indoor and outdoor majlis</li><li>Ten minutes from Red Sea Mall and the Jeddah Yacht Club</li></ul>',
@@ -173,7 +177,7 @@ class SaudiPropertyCatalog
                 'price' => 3_200_000,
                 'property_location' => 'https://maps.google.com/?q=21.7302,39.0948',
                 'property_location_ar' => 'جدة، أبحر الشمالية',
-                'images' => [self::IMAGE_COASTAL_RESIDENCES, self::IMAGE_PALM_VILLA],
+                'images' => [self::image('beachfront-apartment-obhur-al-shamaliyah')],
                 'advertising_license_number' => '7101185203',
                 'featured' => false,
                 'description' => '<h2>Weekend home on the Obhur creek</h2><p>A 210 m² apartment in a low-rise beachfront building in Obhur Al Shamaliyah, with a private beach and marina access.</p><ul><li>3 bedrooms and a wide sea-view balcony</li><li>Private beach, pool and kids\' splash area</li><li>Boat mooring available on request</li><li>About 20 minutes from King Abdulaziz International Airport</li></ul>',
@@ -190,7 +194,7 @@ class SaudiPropertyCatalog
                 'price' => 21_000_000,
                 'property_location' => 'https://maps.google.com/?q=26.6118,37.9213',
                 'property_location_ar' => 'العلا، حي الجديدة',
-                'images' => [self::IMAGE_DUSK_VILLA],
+                'images' => [self::image('hospitality-plot-old-town-alula')],
                 'advertising_license_number' => '7101296548',
                 'featured' => true,
                 'description' => '<h2>Boutique hotel opportunity</h2><p>A 15,000 m² plot near AlUla Old Town and the Al Jadidah arts district, zoned for hospitality use and framed by sandstone cliffs.</p><ol><li>Suited to a 40 to 60 key eco-lodge or boutique resort</li><li>Paved road access and utilities at the boundary</li><li>Short drive to Hegra and Maraya</li><li>Visitor numbers growing year on year under the AlUla development plan</li></ol><p><em>Development terms are subject to Royal Commission for AlUla guidelines.</em></p>',
@@ -207,7 +211,7 @@ class SaudiPropertyCatalog
                 'price' => 7_150_000,
                 'property_location' => 'https://maps.google.com/?q=25.0412,37.2685',
                 'property_location_ar' => 'أملج، ساحل البحر الأحمر',
-                'images' => [self::IMAGE_PALM_VILLA, self::IMAGE_COASTAL_RESIDENCES],
+                'images' => [self::image('coastal-land-red-sea-umluj')],
                 'advertising_license_number' => '7101307912',
                 'featured' => false,
                 'description' => '<h2>Direct frontage on clear water</h2><p>A 6,500 m² residential plot with about 80 meters of beach frontage in Umluj, the gateway town to the Red Sea destination.</p><ul><li>Approved concept for a private villa compound</li><li>Calm, shallow water and coral reefs offshore</li><li>Around 25 minutes from Red Sea International Airport</li></ul><p>A long-term hold in one of the fastest-growing stretches of the Saudi coast.</p>',

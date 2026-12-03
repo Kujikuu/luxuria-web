@@ -12,7 +12,8 @@ class SyncPropertyCatalogCommand extends Command
      */
     protected $signature = 'properties:sync-catalog
         {--dry-run : Show what would change without writing}
-        {--only-existing : Update existing rows only, never create new ones}';
+        {--only-existing : Update existing rows only, never create new ones}
+        {--replace-images : Use catalog photos even where an admin uploaded photos}';
 
     /**
      * @var string
@@ -42,7 +43,9 @@ class SyncPropertyCatalogCommand extends Command
             return self::SUCCESS;
         }
 
-        $result = $sync->handle(createMissing: ! $this->option('only-existing'));
+        $result = $sync->handle(createMissing: ! $this->option('only-existing'),
+            replaceImages: (bool) $this->option('replace-images'),
+        );
 
         $this->info("Updated {$result['updated']}, created {$result['created']}, left {$result['untouched']} untouched.");
 

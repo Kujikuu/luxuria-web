@@ -6,6 +6,10 @@ use App\Services\SaudiPropertyCatalog;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+beforeEach(function () {
+    Storage::fake('public');
+});
+
 it('has complete, bilingual and valid catalog entries', function () {
     $entries = collect(SaudiPropertyCatalog::entries());
 
@@ -27,7 +31,9 @@ it('has complete, bilingual and valid catalog entries', function () {
             ->and($entry['property_area'])->toBeGreaterThan(0)
             ->and($entry['images'])->not->toBeEmpty();
 
-        collect($entry['images'])->each(fn (string $url) => expect($url)->toStartWith('https://'));
+        collect($entry['images'])->each(fn (string $image) => expect($image)
+            ->toStartWith(SaudiPropertyCatalog::IMAGE_DIRECTORY.'/')
+            ->and(is_file(SaudiPropertyCatalog::sourceImagePath(basename($image))))->toBeTrue());
     });
 });
 
@@ -56,7 +62,6 @@ it('updates existing rows in place and keeps their inquiries', function () {
 });
 
 it('keeps uploaded images and existing pdf files', function () {
-    Storage::fake('public');
     Storage::disk('public')->put('property-documents/brochure.pdf', 'pdf');
 
     $property = Property::factory()->create([
@@ -116,4 +121,25 @@ it('shows the new content on the properties pages in both languages', function (
             ->component('Properties/Show')
             ->where('property.title', 'Najdi Courtyard Villa in Hittin')
             ->where('property.title_ar', 'فيلا نجدية بفناء داخلي في حطين'));
+});
+
+it('copies catalog photos onto the public disk', function () {
+    $this->artisan('properties:sync-catalog')->assertSuccessful();
+
+    collect(SaudiPropertyCatalog::entries())->pluck('images')->flatten()
+        ->each(fn (string $image) => Storage::disk('public')->assertExists($image));
+});
+
+it('replaces uploaded images when asked', function () {
+    $property = Property::factory()->create(['images' => ['property-images/real-photo.jpg']]);
+
+    $this->artisan('properties:sync-catalog', ['--replace-images' => true])->assertSuccessful();
+
+    expect($property->fresh()->images)->toBe(SaudiPropertyCatalog::entries()[0]['images']);
+});
+
+it('gives every listing its own photo', function () {
+    $images = collect(SaudiPropertyCatalog::entries())->pluck('images')->flatten();
+
+    expect($images->duplicates())->toBeEmpty();
 });
