@@ -37,21 +37,21 @@ export default function Features({ features = [] }: FeaturesProps) {
             id: 1,
             title: "Premium Property Portfolio",
             description: "Curated selection of luxury properties in prime locations with exceptional quality and unique characteristics.",
-            image: "https://framerusercontent.com/images/FnGLm2yRNviYdXrQyrqRuUBnz0.png?width=904&height=1200",
+            image: "/storage/feature-images/expert-brokerage.webp",
             sort_order: 1
         },
         {
             id: 2,
             title: "Expert Advisory Services",
             description: "Professional guidance from experienced real estate experts to help you make informed investment decisions.",
-            image: "https://framerusercontent.com/images/PjHJMX19p4rUgEbsFA6rEDDges.png?width=1200&height=800",
+            image: "/storage/feature-images/property-management.webp",
             sort_order: 2
         },
         {
             id: 3,
             title: "Personalized Service", 
             description: "Tailored approach to meet your specific needs with dedicated support throughout your real estate journey.",
-            image: "https://framerusercontent.com/images/OKoiSJ7boY71o8nLuIvbtaihs4.png?width=1200&height=923",
+            image: "/storage/feature-images/investment-guidance.webp",
             sort_order: 3
         }
     ];
