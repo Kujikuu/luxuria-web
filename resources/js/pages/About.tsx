@@ -175,7 +175,6 @@ export default function AboutPage({ faqs }: AboutPageProps) {
                                 img="https://framerusercontent.com/images/nV5khFPcsJzJ1tk6zisRyfQ0NYQ.jpg?width=400&height=400"
                                 role="Founder & CEO"
                                 title="Yousef Alharbi"
-                                href="#"
                             />
                         </div>
                         {/* <div className="col-span-1 w-auto">
