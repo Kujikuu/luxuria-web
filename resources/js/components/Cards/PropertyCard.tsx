@@ -59,7 +59,7 @@ export default function PropertyCard({ href, img, name, name_ar, price, area, pr
                         mass: 1,
                     }}
                 >
-                    <Text variant="bodyLarge" className="text-text-secondary">
+                    <Text variant="bodyLarge" className="truncate text-text-secondary">
                         {isArabic && name_ar ? name_ar : name}
                     </Text>
                     <Text variant="heading4" className="text-text-primary">
