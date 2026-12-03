@@ -130,6 +130,8 @@ return [
     'home_hero_title' => 'Crafting Luxury Moments',
     'home_hero_subtitle' => 'Redefining real estate through excellence, innovation, and trust.',
     'explore_more' => 'Explore more',
+    'hero_sound_on' => 'Turn sound on',
+    'hero_sound_off' => 'Turn sound off',
 
     // FAQ Section
     'faq' => 'FAQ',

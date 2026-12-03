@@ -130,6 +130,8 @@ return [
     'home_hero_title' => 'نصنع الاوقات الفاخرة',
     'home_hero_subtitle' => 'إعادة تعريف العقارات من خلال التميز والابتكار والثقة.',
     'explore_more' => 'اكتشف المزيد',
+    'hero_sound_on' => 'تشغيل الصوت',
+    'hero_sound_off' => 'كتم الصوت',
 
     // FAQ Section
     'faq' => 'الأسئلة الشائعة',
