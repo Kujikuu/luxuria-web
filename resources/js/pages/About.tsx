@@ -48,7 +48,7 @@ export default function AboutPage({ faqs }: AboutPageProps) {
 
                 {/* Image */}
                 <div className="w-full">
-                    <img src="/assets/images/about-img.png" alt="About" className="w-full max-w-6xl object-cover justify-self-center rounded-2xl" />
+                    <img src="/assets/images/about-hero.webp" alt="Arabian horse leaping across the desert" width={1920} height={1080} className="w-full max-w-6xl object-cover justify-self-center rounded-2xl" />
                 </div>
             </section>
 

@@ -71,7 +71,7 @@ return [
     'error_occurred' => 'An error occurred',
 
     // Footer & misc
-    'all_rights_reserved' => 'Copyright © All rights reserved',
+    'all_rights_reserved' => 'Copyright © Luxuria 2026.',
     'privacy_policy' => 'Privacy Policy',
     'terms_of_service' => 'Terms of Service',
     'language' => 'Language',

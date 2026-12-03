@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Property;
+use App\Services\SyncPropertyCatalog;
 use Illuminate\Database\Seeder;
 
 class PropertySeeder extends Seeder
@@ -10,8 +10,8 @@ class PropertySeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    public function run(): void
+    public function run(SyncPropertyCatalog $sync): void
     {
-        Property::factory(8)->create();
+        $sync->handle();
     }
 }

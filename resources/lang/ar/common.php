@@ -71,7 +71,7 @@ return [
     'error_occurred' => 'حدث خطأ',
 
     // Footer & misc
-    'all_rights_reserved' => 'حقوق الطبع والنشر © جميع الحقوق محفوظة',
+    'all_rights_reserved' => 'حقوق الطبع والنشر © لكجريا 2026',
     'privacy_policy' => 'سياسة الخصوصية',
     'terms_of_service' => 'شروط الخدمة',
     'language' => 'اللغة',
