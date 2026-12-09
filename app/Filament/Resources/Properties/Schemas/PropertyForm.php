@@ -72,6 +72,10 @@ class PropertyForm
                                             ])
                                             ->placeholder('Enter detailed property description...')
                                             ->helperText('Add a detailed description with formatting (optional)'),
+                                        Toggle::make('is_published')
+                                            ->label('Published')
+                                            ->helperText('Only published properties appear on the website')
+                                            ->default(true),
                                         Toggle::make('featured')
                                             ->label('Featured Property')
                                             ->helperText('Mark this property as featured to display on homepage')

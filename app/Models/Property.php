@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -27,6 +28,7 @@ class Property extends Model
         'advertising_license_number',
         'pdf',
         'featured',
+        'is_published',
     ];
 
     protected function casts(): array
@@ -36,6 +38,7 @@ class Property extends Model
             'property_area' => 'decimal:2',
             'price' => 'decimal:2',
             'featured' => 'boolean',
+            'is_published' => 'boolean',
         ];
     }
 
@@ -48,6 +51,16 @@ class Property extends Model
         'land', 'villa', 'apartment', 'room', 'building',
         'commercial_complex', 'station', 'shop', 'other',
     ];
+
+    /**
+     * Limit the query to properties visible on the public site.
+     *
+     * @param  Builder<Property>  $query
+     */
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_published', true);
+    }
 
     /**
      * Get the localized title based on the current locale

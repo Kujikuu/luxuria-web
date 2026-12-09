@@ -8,6 +8,7 @@ use App\Models\PropertyInquiry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 
 class PropertyInquiryController extends Controller
 {
@@ -33,7 +34,7 @@ class PropertyInquiryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'property_id' => 'required|exists:properties,id',
+            'property_id' => ['required', Rule::exists('properties', 'id')->where('is_published', true)],
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
             'email' => 'nullable|email|max:255',

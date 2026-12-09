@@ -16,6 +16,7 @@ class PropertyController extends Controller
         $propertyDescription = $request->get('property_description');
 
         $properties = Property::query()
+            ->published()
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', "%{$search}%")
@@ -84,7 +85,7 @@ class PropertyController extends Controller
             $slug = $param2;
         }
 
-        $property = Property::where('slug', $slug)->firstOrFail();
+        $property = Property::published()->where('slug', $slug)->firstOrFail();
 
         // Format image URLs for frontend access
         if ($property->images) {
@@ -106,13 +107,15 @@ class PropertyController extends Controller
     public static function getFeaturedProperties()
     {
         // Get featured properties, fallback to latest 6 if no featured properties exist
-        $featuredProperties = Property::where('featured', true)
+        $featuredProperties = Property::published()
+            ->where('featured', true)
             ->orderBy('created_at', 'desc')
             ->limit(6)
             ->get();
 
         if ($featuredProperties->count() === 0) {
-            $featuredProperties = Property::orderBy('created_at', 'desc')
+            $featuredProperties = Property::published()
+                ->orderBy('created_at', 'desc')
                 ->limit(6)
                 ->get();
         }

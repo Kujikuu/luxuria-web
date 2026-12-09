@@ -9,7 +9,9 @@ use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Number;
 
@@ -70,6 +72,10 @@ class PropertiesTable
                     ->alignEnd()
                     ->weight('semibold')
                     ->color('success'),
+                ToggleColumn::make('is_published')
+                    ->label('Published')
+                    ->alignCenter()
+                    ->sortable(),
                 IconColumn::make('pdf')
                     ->boolean()
                     ->label('Documents')
@@ -94,6 +100,8 @@ class PropertiesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                TernaryFilter::make('is_published')
+                    ->label('Published'),
                 SelectFilter::make('property_type')
                     ->options([
                         'sell' => 'For Sale',
