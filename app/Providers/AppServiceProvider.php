@@ -5,10 +5,12 @@ namespace App\Providers;
 use App\Models\ContactInquiry;
 use App\Models\Faq;
 use App\Models\Feature;
+use App\Models\Property;
 use App\Models\Translation;
 use App\Models\User;
 use App\Observers\FaqObserver;
 use App\Observers\FeatureObserver;
+use App\Observers\PropertyObserver;
 use App\Observers\TranslationObserver;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -33,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         // Register model observers
         Faq::observe(FaqObserver::class);
         Feature::observe(FeatureObserver::class);
+        Property::observe(PropertyObserver::class);
         Translation::observe(TranslationObserver::class);
     }
 }

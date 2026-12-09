@@ -108,6 +108,7 @@ export default function PropertiesPage({ properties, filters, propertyTypes, pro
                                     key={property.id}
                                     href={`/properties/${property.slug}`}
                                     img={property.images[0] || '/assets/images/img-placeholder.png'}
+                                    images={property.images}
                                     name={property.title}
                                     name_ar={property.title_ar}
                                     price={property.price}

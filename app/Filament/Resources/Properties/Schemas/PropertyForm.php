@@ -211,9 +211,9 @@ class PropertyForm
                             ->visibility('public')
                             ->reorderable()
                             ->appendFiles()
-                            ->maxFiles(3)
+                            ->maxFiles(20)
                             ->columnSpanFull()
-                            ->helperText('Upload up to 3 images (recommended: 1200x800px)'),
+                            ->helperText('Upload up to 20 images (recommended: 1920px wide). The first one is the cover. Photos are converted to compressed WebP automatically.'),
                     ])
                     ->columnSpan(3)
                     ->collapsible(),
