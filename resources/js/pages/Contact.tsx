@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslations } from '@/hooks/useLocalization';
 import AppLayout from '@/layouts/app-layout';
+import { CONTACT_EMAIL, CONTACT_TEL_URL } from '@/lib/contact';
 import { Head, useForm } from '@inertiajs/react';
 import { BuildingsIcon, ChartLineUpIcon, ChatCircleDotsIcon, HandshakeIcon, type Icon } from '@phosphor-icons/react';
 import { FormEventHandler } from 'react';
@@ -319,7 +320,7 @@ export default function Contact({ success, faqs }: ContactProps) {
                                 <Text variant="heading4" className="mb-2 text-text-primary">
                                     {t('phone_contact')}
                                 </Text>
-                                <a href="tel:+966503422777" dir="ltr" className="text-text-secondary hover:underline">
+                                <a href={CONTACT_TEL_URL} dir="ltr" className="text-text-secondary hover:underline">
                                     {t('phone_number_1')}
                                 </a>
                             </div>
@@ -337,7 +338,7 @@ export default function Contact({ success, faqs }: ContactProps) {
                                 <Text variant="heading4" className="mb-2 text-text-primary">
                                     {t('email_contact')}
                                 </Text>
-                                <a href="mailto:info@luxuria.com.sa" className="text-text-secondary hover:underline">
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="text-text-secondary hover:underline">
                                     {t('email_info')}
                                 </a>
                             </div>

@@ -48,7 +48,7 @@ export default function FAQs({ faqs = [] }: FAQsProps) {
         {
             id: 5,
             question: 'How can I contact your team?',
-            answer: 'You can reach us via email at info@luxuria.com.sa or call us at +966 50 342 2777.',
+            answer: 'You can reach us via email at broker@luxuria.com.sa or call us at +966 55 216 1155.',
             sort_order: 5,
         },
     ];

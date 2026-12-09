@@ -92,8 +92,8 @@ it('renders the lead label and full name in the existing admin notification', fu
 it('serves the updated single public email, phone and address in both locales', function (string $locale, string $address) {
     $this->withSession(['locale' => $locale])->get('/contact')->assertInertia(fn (Assert $page) => $page
         ->component('Contact')
-        ->where('translations.pages.email_info', 'info@luxuria.com.sa')
-        ->where('translations.pages.phone_number_1', '+966 50 342 2777')
+        ->where('translations.pages.email_info', 'broker@luxuria.com.sa')
+        ->where('translations.pages.phone_number_1', '+966 55 216 1155')
         ->where('translations.pages.address_line_1', 'Olaya view')
         ->where('translations.pages.address_line_2', $address)
         ->missing('translations.pages.email_sales')
@@ -113,12 +113,12 @@ it('displays the updated contacts despite cached database overrides without chan
         'is_active' => true,
     ]);
     $this->withSession(['locale' => $locale])->get('/contact')->assertInertia(fn (Assert $page) => $page
-        ->where('translations.pages.email_info', 'info@luxuria.com.sa')
-        ->where('translations.pages.phone_number_1', '+966 50 342 2777')
+        ->where('translations.pages.email_info', 'broker@luxuria.com.sa')
+        ->where('translations.pages.phone_number_1', '+966 55 216 1155')
         ->where('translations.pages.address_line_1', 'Olaya view')
         ->missing('translations.pages.email_sales')
         ->missing('translations.pages.phone_number_2')
-        ->where('faqs.0.answer', fn (string $answer): bool => str_contains($answer, 'info@luxuria.com.sa') && str_contains($answer, '+966 50 342 2777') && ! str_contains($answer, 'broker@luxuria.sa')));
+        ->where('faqs.0.answer', fn (string $answer): bool => str_contains($answer, 'broker@luxuria.com.sa') && str_contains($answer, '+966 55 216 1155') && ! str_contains($answer, 'broker@luxuria.sa')));
     expect($faq->fresh()->answer)->toBe('Contact broker@luxuria.sa or 0503422777 / 0580037374.');
     expect(\App\Models\Translation::sole()->value)->toBe('info@luxuria.sa');
 })->with(['en', 'ar']);

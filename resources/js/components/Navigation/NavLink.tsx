@@ -6,6 +6,14 @@ import { motion } from 'framer-motion';
 import { ReactNode, useState } from 'react';
 import { Text } from '../Typography';
 
+/**
+ * Links to other websites (and mail/phone links) must not go through Inertia,
+ * which would try to load them as a page of this site.
+ */
+function isExternalUrl(href: string): boolean {
+    return /^(https?:)?\/\//i.test(href) || /^(mailto|tel):/i.test(href);
+}
+
 export const NavLink = ({
     children,
     color = 'primary',
@@ -47,13 +55,9 @@ export const NavLink = ({
         }
     };
 
-    return (
-        <Link
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            {...linkProps}
-            className={cn('group flex w-max flex-col overflow-visible rounded-sm focus-visible:outline-none', className)}
-        >
+    const linkClassName = cn('group flex w-max flex-col overflow-visible rounded-sm focus-visible:outline-none', className);
+    const content = (
+        <>
             <div className="flex items-center gap-1 transition-colors duration-300 group-hover:text-primary-deep">
                 {arrow && <ArrowIcon className={getDefaultStyling()} size={18} weight="bold" />}
                 <Text variant="bodyMedium" className={getDefaultStyling()}>
@@ -66,6 +70,29 @@ export const NavLink = ({
                 animate={{ scaleX: isHovered ? 1 : 0, opacity: isHovered ? 1 : 0 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 80, mass: 1 }}
             />
+        </>
+    );
+
+    const href = typeof linkProps.href === 'string' ? linkProps.href : linkProps.href?.url;
+
+    if (href && isExternalUrl(href)) {
+        return (
+            <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                className={linkClassName}
+            >
+                {content}
+            </a>
+        );
+    }
+
+    return (
+        <Link onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} {...linkProps} className={linkClassName}>
+            {content}
         </Link>
     );
 };

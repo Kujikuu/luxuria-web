@@ -1,5 +1,6 @@
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import AppLayoutTemplate from '@/layouts/app/app-header-layout';
+import { CONTACT_WHATSAPP_URL } from '@/lib/contact';
 import { ReactNode } from 'react';
 
 interface AppLayoutProps {
@@ -11,6 +12,6 @@ interface AppLayoutProps {
 export default ({ children, ...props }: AppLayoutProps) => (
     <AppLayoutTemplate {...props}>
         {children}
-        <WhatsAppIcon href="https://wa.me/966503422777" />
+        <WhatsAppIcon href={CONTACT_WHATSAPP_URL} />
     </AppLayoutTemplate>
 );

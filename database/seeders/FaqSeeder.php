@@ -48,8 +48,8 @@ class FaqSeeder extends Seeder
             [
                 'question' => 'How can I contact your team?',
                 'question_ar' => 'كيف يمكنني التواصل مع فريقكم؟',
-                'answer' => 'You can reach us via email at broker@luxuria.sa  or call us at 0503422777 / 0580037374.',
-                'answer_ar' => 'يمكنك التواصل معنا عبر البريد الإلكتروني على broker@luxuria.sa أو الاتصال بنا على 0503422777 / 0580037374.',
+                'answer' => 'You can reach us via email at broker@luxuria.com.sa or call us at +966 55 216 1155.',
+                'answer_ar' => 'يمكنك التواصل معنا عبر البريد الإلكتروني على broker@luxuria.com.saأو الاتصال بنا على +966 55 216 1155.',
                 'sort_order' => 5,
                 'is_active' => true,
             ],

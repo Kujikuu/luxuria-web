@@ -50,7 +50,10 @@ class Faq extends Model
             'broker@luxuria.sa' => __('pages.email_info', [], $locale),
             'info@luxuria.sa' => __('pages.email_info', [], $locale),
             'sales@luxuria.sa' => __('pages.email_info', [], $locale),
+            'info@luxuria.com.sa' => __('pages.email_info', [], $locale),
             '0503422777 / 0580037374' => __('pages.phone_number_1', [], $locale),
+            '0503422777' => __('pages.phone_number_1', [], $locale),
+            '+966 50 342 2777' => __('pages.phone_number_1', [], $locale),
         ]);
     }
 

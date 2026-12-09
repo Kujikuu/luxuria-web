@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CustomPageSeeder extends Seeder
@@ -17,11 +16,11 @@ class CustomPageSeeder extends Seeder
                 'slug' => 'privacy-policy',
                 'title' => [
                     'en' => 'Privacy Policy',
-                    'ar' => 'سياسة الخصوصية'
+                    'ar' => 'سياسة الخصوصية',
                 ],
                 'subtitle' => [
                     'en' => 'Your privacy is important to us. This privacy policy explains how we collect, use, and protect your information.',
-                    'ar' => 'خصوصيتك مهمة بالنسبة لنا. تشرح سياسة الخصوصية هذه كيف نجمع ونستخدم ونحمي معلوماتك.'
+                    'ar' => 'خصوصيتك مهمة بالنسبة لنا. تشرح سياسة الخصوصية هذه كيف نجمع ونستخدم ونحمي معلوماتك.',
                 ],
                 'content' => [
                     'en' => '
@@ -47,7 +46,7 @@ class CustomPageSeeder extends Seeder
                         <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new policy on our website and updating the "Last Updated" date.</p>
 
                         <h3>8. Contact Us</h3>
-                        <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:privacy@luxuria.sa">privacy@luxuria.sa</a> or call us at +966 11 234 5678.</p>
+                        <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:broker@luxuria.com.sa">broker@luxuria.com.sa</a> or call us at +966 55 216 1155.</p>
                     ',
                     'ar' => '
                         <h3>1. المعلومات التي نجمعها</h3>
@@ -72,8 +71,8 @@ class CustomPageSeeder extends Seeder
                         <p>قد نحدث سياسة الخصوصية هذه من وقت لآخر. سنقوم بإخطارك بأي تغييرات من خلال نشر السياسة الجديدة على موقعنا وتحديث تاريخ "آخر تحديث".</p>
 
                         <h3>8. تواصل معنا</h3>
-                        <p>إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يرجى التواصل معنا على <a href="mailto:privacy@luxuria.sa">privacy@luxuria.sa</a> أو الاتصال بنا على +966 11 234 5678.</p>
-                    '
+                        <p>إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يرجى التواصل معنا على <a href="mailto:broker@luxuria.com.sa">broker@luxuria.com.sa</a> أو الاتصال بنا على +966 55 216 1155.</p>
+                    ',
                 ],
                 'is_active' => true,
                 'sort_order' => 1,
@@ -82,11 +81,11 @@ class CustomPageSeeder extends Seeder
                 'slug' => 'terms-of-service',
                 'title' => [
                     'en' => 'Terms of Service',
-                    'ar' => 'شروط الخدمة'
+                    'ar' => 'شروط الخدمة',
                 ],
                 'subtitle' => [
                     'en' => 'Please read these terms of service carefully before using our website and services.',
-                    'ar' => 'يرجى قراءة شروط الخدمة هذه بعناية قبل استخدام موقعنا وخدماتنا.'
+                    'ar' => 'يرجى قراءة شروط الخدمة هذه بعناية قبل استخدام موقعنا وخدماتنا.',
                 ],
                 'content' => [
                     'en' => '
@@ -118,7 +117,7 @@ class CustomPageSeeder extends Seeder
                         <p>We reserve the right to modify these terms at any time. Changes will be effective immediately upon posting on the website.</p>
 
                         <h3>10. Contact Information</h3>
-                        <p>If you have any questions about these terms, please contact us at <a href="mailto:legal@luxuria.sa">legal@luxuria.sa</a> or call us at +966 11 234 5678.</p>
+                        <p>If you have any questions about these terms, please contact us at <a href="mailto:broker@luxuria.com.sa">broker@luxuria.com.sa</a> or call us at +966 55 216 1155.</p>
                     ',
                     'ar' => '
                         <h3>1. قبول الشروط</h3>
@@ -149,8 +148,8 @@ class CustomPageSeeder extends Seeder
                         <p>نحتفظ بالحق في تعديل هذه الشروط في أي وقت. ستكون التغييرات سارية فوراً عند النشر على الموقع.</p>
 
                         <h3>10. معلومات التواصل</h3>
-                        <p>إذا كان لديك أي أسئلة حول هذه الشروط، يرجى التواصل معنا على <a href="mailto:legal@luxuria.sa">legal@luxuria.sa</a> أو الاتصال بنا على +966 11 234 5678.</p>
-                    '
+                        <p>إذا كان لديك أي أسئلة حول هذه الشروط، يرجى التواصل معنا على <a href="mailto:broker@luxuria.com.sa">broker@luxuria.com.sa</a> أو الاتصال بنا على +966 55 216 1155.</p>
+                    ',
                 ],
                 'is_active' => true,
                 'sort_order' => 2,

@@ -6,6 +6,7 @@ import { Text } from '@/components/Typography';
 import { useLocale, useTranslations } from '@/hooks/useLocalization';
 import { usePropertiesUnlock } from '@/hooks/usePropertiesUnlock';
 import AppLayout from '@/layouts/app-layout';
+import { CONTACT_WHATSAPP_URL } from '@/lib/contact';
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     BuildingsIcon,
@@ -52,8 +53,6 @@ interface PropertyPageProps {
         error?: string;
     };
 }
-
-const SALES_WHATSAPP_URL = 'https://wa.me/966503422777';
 
 const DESCRIPTION_CLASSES =
     'max-w-none text-base leading-relaxed text-text-secondary sm:text-[17px] [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-text-primary [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:text-text-primary [&_li]:border-b [&_li]:border-ui-3 [&_li]:py-3 [&_li]:text-text-primary [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-none [&_ul]:overflow-hidden [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-ui-3 [&_ul]:px-5 [&_ul>li:last-child]:border-b-0';
@@ -342,7 +341,7 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                                 {translateOr('request_quote', 'Request a quote')}
                             </Link>
                             <a
-                                href={SALES_WHATSAPP_URL}
+                                href={CONTACT_WHATSAPP_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-secondary px-5 text-base font-semibold text-secondary transition-colors hover:bg-secondary hover:text-ui-1"

@@ -149,7 +149,7 @@ return [
     'faq_maintenance_question' => 'هل تتعاملون مع صيانة العقارات؟',
     'faq_maintenance_answer' => 'نعم. نحن نقدم إدارة شاملة للمرافق وعلاقات المستأجرين والامتثال للوائح العقارية.',
     'faq_contact_question' => 'كيف يمكنني التواصل مع فريقكم؟',
-    'faq_contact_answer' => 'يمكنك التواصل معنا عبر البريد الإلكتروني info@luxuria.com.sa أو الاتصال على +966 50 342 2777.',
+    'faq_contact_answer' => 'يمكنك التواصل معنا عبر البريد الإلكتروني broker@luxuria.com.sa أو الاتصال على +966 55 216 1155.',
 
     // Features Section
     'features' => 'الميزات',
@@ -221,8 +221,8 @@ return [
     'email_contact' => 'البريد الإلكتروني',
     'address_contact' => 'العنوان',
     'follow_us' => 'تابعنا',
-    'phone_number_1' => '+966 50 342 2777',
-    'email_info' => 'info@luxuria.com.sa',
+    'phone_number_1' => '+966 55 216 1155',
+    'email_info' => 'broker@luxuria.com.sa',
     'address_line_1' => 'Olaya view',
     'address_line_2' => 'طريق الملك فهد، الرياض',
     'social_instagram' => 'إنستاغرام',

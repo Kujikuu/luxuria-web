@@ -1,13 +1,12 @@
 import { Text } from '@/components/Typography';
 import { useLocale } from '@/hooks/useLocalization';
+import { CONTACT_WHATSAPP_URL } from '@/lib/contact';
 import { Link } from '@inertiajs/react';
 import { BuildingsIcon, MagnifyingGlassIcon, WhatsappLogoIcon } from '@phosphor-icons/react';
 
 interface PropertiesEmptyStateProps {
     isFiltered?: boolean;
 }
-
-const SALES_WHATSAPP_URL = 'https://wa.me/966503422777';
 
 export default function PropertiesEmptyState({ isFiltered = false }: PropertiesEmptyStateProps) {
     const { isArabic, getLocalizedPath } = useLocale();
@@ -53,7 +52,7 @@ export default function PropertiesEmptyState({ isFiltered = false }: PropertiesE
                 ) : (
                     <>
                         <a
-                            href={SALES_WHATSAPP_URL}
+                            href={CONTACT_WHATSAPP_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-6 text-base font-semibold text-ui-1 transition-colors hover:bg-primary-deep"

@@ -149,7 +149,7 @@ return [
     'faq_maintenance_question' => 'Do you handle property maintenance?',
     'faq_maintenance_answer' => 'Yes. We provide complete facility management, tenant relations, and compliance with real estate regulations.',
     'faq_contact_question' => 'How can I contact your team?',
-    'faq_contact_answer' => 'You can reach us via email at info@luxuria.com.sa or call us at +966 50 342 2777.',
+    'faq_contact_answer' => 'You can reach us via email at broker@luxuria.com.sa or call us at +966 55 216 1155.',
 
     // Features Section
     'features' => 'Features',
@@ -221,8 +221,8 @@ return [
     'email_contact' => 'Email',
     'address_contact' => 'Address',
     'follow_us' => 'Follow Us',
-    'phone_number_1' => '+966 50 342 2777',
-    'email_info' => 'info@luxuria.com.sa',
+    'phone_number_1' => '+966 55 216 1155',
+    'email_info' => 'broker@luxuria.com.sa',
     'address_line_1' => 'Olaya view',
     'address_line_2' => 'King Fahd Road, Riyadh',
     'social_instagram' => 'Instagram',
