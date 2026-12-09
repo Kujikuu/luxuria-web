@@ -53,9 +53,8 @@ class PropertyInquiryController extends Controller
         // Load the property relationship
         $inquiry->load('property');
 
-        // Send email notification
         try {
-            Mail::to(config('mail.admin_email', 'admin@luxuria.com'))
+            Mail::to(config('mail.property_inquiry_recipients'))
                 ->send(new PropertyInquiryNotification($inquiry));
         } catch (\Exception $e) {
             // Log error but don't fail the request

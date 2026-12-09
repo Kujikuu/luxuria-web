@@ -125,4 +125,19 @@ return [
 
     'admin_email' => env('MAIL_ADMIN_EMAIL', 'admin@luxuria.com'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Property Inquiry Recipients
+    |--------------------------------------------------------------------------
+    |
+    | Every property inquiry is emailed to all of these addresses. Set
+    | MAIL_PROPERTY_INQUIRY_RECIPIENTS as a comma separated list to change them.
+    |
+    */
+
+    'property_inquiry_recipients' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('MAIL_PROPERTY_INQUIRY_RECIPIENTS', 'broker@luxuria.com.sa,luxuria.sniper.sa@gmail.com'))
+    ))),
+
 ];

@@ -39,7 +39,7 @@ class PropertyInquiryNotification extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(
-            view: 'emails.property-inquiry',
+            markdown: 'emails.property-inquiry',
         );
     }
 
