@@ -31,8 +31,8 @@ it('renders the property title, text and share image in the page head', function
 
     $this->get(route('properties.show', $property->slug))
         ->assertSuccessful()
-        ->assertSee('<title inertia>Rafia Residence | '.config('app.name').'</title>', false)
-        ->assertSee('<meta property="og:title" content="Rafia Residence | '.config('app.name').'">', false)
+        ->assertSee('<title inertia>Rafia Residence - '.config('app.name').'</title>', false)
+        ->assertSee('<meta property="og:title" content="Rafia Residence - '.config('app.name').'">', false)
         ->assertSee('<meta property="og:description" content="A renewed concept of residential living in Hittin.">', false)
         ->assertSee('<meta property="og:image" content="'.asset('storage/'.$shareImage).'">', false)
         ->assertSee('<meta name="twitter:card" content="summary_large_image">', false)
@@ -54,7 +54,7 @@ it('uses the arabic title and canonical url on the arabic page', function () {
 
     $this->get($arabicUrl)
         ->assertSuccessful()
-        ->assertSee('<meta property="og:title" content="رفيعة رزيدنس | '.config('app.name').'">', false)
+        ->assertSee('<meta property="og:title" content="رفيعة رزيدنس - '.config('app.name').'">', false)
         ->assertSee('<link rel="canonical" href="'.$arabicUrl.'">', false)
         ->assertSee('<meta property="og:locale" content="ar_SA">', false);
 });

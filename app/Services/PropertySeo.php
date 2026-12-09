@@ -63,7 +63,7 @@ class PropertySeo
 
         $meta = [
             ...$this->defaults(),
-            'title' => $title.' | '.config('app.name'),
+            'title' => $title.' - '.config('app.name'),
             'description' => $description !== '' ? $description : $this->defaults()['description'],
             'image_alt' => $title,
             'url' => $isArabic ? $arabicUrl : $englishUrl,

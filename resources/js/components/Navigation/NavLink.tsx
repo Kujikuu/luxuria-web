@@ -1,4 +1,5 @@
 import { useTranslations } from '@/hooks/useLocalization';
+import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import { motion } from 'framer-motion';
@@ -9,6 +10,7 @@ export const NavLink = ({
     children,
     color = 'primary',
     arrow = false,
+    className,
     ...linkProps
 }: {
     children: ReactNode;
@@ -47,10 +49,10 @@ export const NavLink = ({
 
     return (
         <Link
-            className="group flex w-max flex-col overflow-visible rounded-sm focus-visible:outline-none"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             {...linkProps}
+            className={cn('group flex w-max flex-col overflow-visible rounded-sm focus-visible:outline-none', className)}
         >
             <div className="flex items-center gap-1 transition-colors duration-300 group-hover:text-primary-deep">
                 {arrow && <ArrowIcon className={getDefaultStyling()} size={18} weight="bold" />}
