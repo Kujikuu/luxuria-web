@@ -6,18 +6,25 @@ import { useCallback, useEffect, useState } from 'react';
 interface PropertyGalleryProps {
     images: string[];
     title: string;
+    startIndex?: number;
+    imageClassName?: string;
 }
 
 const PLACEHOLDER_IMAGE = '/assets/images/img-placeholder.png';
 
-export default function PropertyGallery({ images, title }: PropertyGalleryProps) {
+export default function PropertyGallery({
+    images,
+    title,
+    startIndex = 0,
+    imageClassName = 'h-[300px] sm:h-[400px] md:h-[520px]',
+}: PropertyGalleryProps) {
     const { isArabic } = useLocale();
     const slides = images.length > 0 ? images : [PLACEHOLDER_IMAGE];
     const hasMany = slides.length > 1;
 
-    const [mainRef, mainApi] = useEmblaCarousel({ loop: hasMany, direction: isArabic ? 'rtl' : 'ltr' });
+    const [mainRef, mainApi] = useEmblaCarousel({ loop: hasMany, startIndex, direction: isArabic ? 'rtl' : 'ltr' });
     const [thumbsRef, thumbsApi] = useEmblaCarousel({ containScroll: 'keepSnaps', dragFree: true, direction: isArabic ? 'rtl' : 'ltr' });
-    const [selectedIndex, setSelectedIndex] = useState(0);
+    const [selectedIndex, setSelectedIndex] = useState(startIndex);
 
     const onSelect = useCallback(() => {
         if (!mainApi) {
@@ -60,7 +67,7 @@ export default function PropertyGallery({ images, title }: PropertyGalleryProps)
                                     src={image}
                                     alt={`${title} - ${index + 1}`}
                                     loading={index === 0 ? 'eager' : 'lazy'}
-                                    className="h-[300px] w-full object-cover sm:h-[400px] md:h-[520px]"
+                                    className={`w-full object-cover ${imageClassName}`}
                                 />
                             </div>
                         ))}

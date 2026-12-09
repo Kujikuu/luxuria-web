@@ -1,15 +1,14 @@
-import Button from '@/components/Buttons/Button';
 import { NavLink } from '@/components/Navigation/NavLink';
-import PropertyGallery from '@/components/PropertyGallery';
 import PropertyPaywall from '@/components/PropertyPaywall';
+import PropertyPhotoMosaic from '@/components/PropertyPhotoMosaic';
 import SarAmount from '@/components/SarAmount';
-import Tag from '@/components/Tag';
 import { Text } from '@/components/Typography';
 import { useLocale, useTranslations } from '@/hooks/useLocalization';
 import { usePropertiesUnlock } from '@/hooks/usePropertiesUnlock';
 import AppLayout from '@/layouts/app-layout';
-import { Head, usePage } from '@inertiajs/react';
-import { MapPinIcon } from '@phosphor-icons/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { DownloadSimpleIcon, LockSimpleIcon, MapPinIcon, ShareNetworkIcon, WhatsappLogoIcon } from '@phosphor-icons/react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 interface Property {
     id: number;
@@ -43,6 +42,75 @@ interface PropertyPageProps {
     };
 }
 
+const SALES_WHATSAPP_URL = 'https://wa.me/966503422777';
+
+const DESCRIPTION_CLASSES =
+    'max-w-none text-base leading-relaxed text-text-secondary sm:text-[17px] [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-text-primary [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:text-text-primary [&_li]:border-b [&_li]:border-ui-3 [&_li]:py-3 [&_li]:text-text-primary [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-none [&_ul]:overflow-hidden [&_ul]:rounded-2xl [&_ul]:border [&_ul]:border-ui-3 [&_ul]:px-5 [&_ul>li:last-child]:border-b-0';
+
+function isUrl(value: string | undefined): boolean {
+    return !!value && /^https?:\/\//.test(value);
+}
+
+const LOCKED_PREVIEW_RATIO = 0.4;
+
+function PropertyDescription({ html, isLocked }: { html: string; isLocked: boolean }) {
+    const contentRef = useRef<HTMLDivElement>(null);
+    const [previewHeight, setPreviewHeight] = useState<number | null>(null);
+
+    useLayoutEffect(() => {
+        const element = contentRef.current;
+        if (!isLocked || !element) {
+            setPreviewHeight(null);
+            return;
+        }
+
+        const measure = () => setPreviewHeight(Math.round(element.scrollHeight * LOCKED_PREVIEW_RATIO));
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(element);
+
+        return () => observer.disconnect();
+    }, [html, isLocked]);
+
+    return (
+        <div className="relative">
+            <div
+                ref={contentRef}
+                className={`${DESCRIPTION_CLASSES} ${isLocked ? 'overflow-hidden' : ''}`}
+                style={isLocked ? { maxHeight: previewHeight ?? 160 } : undefined}
+                dangerouslySetInnerHTML={{ __html: html }}
+            />
+            {isLocked && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-ui-1/0 via-ui-1/80 to-ui-1" />}
+        </div>
+    );
+}
+
+function SectionHeading({ children }: { children: ReactNode }) {
+    return (
+        <Text variant="heading3" className="text-text-primary" as="h2">
+            {children}
+        </Text>
+    );
+}
+
+function StatCard({ label, value }: { label: string; value: ReactNode }) {
+    return (
+        <div className="flex flex-col gap-1.5 rounded-2xl bg-ui-2 p-4 sm:p-5">
+            <span className="text-sm text-text-secondary">{label}</span>
+            <span className="font-serif text-xl leading-tight break-words text-text-primary sm:text-2xl">{value}</span>
+        </div>
+    );
+}
+
+function InfoRow({ label, value }: { label: string; value: ReactNode }) {
+    return (
+        <div className="flex items-center justify-between gap-4 text-[15px]">
+            <span className="text-text-secondary">{label}</span>
+            <span className="text-end text-text-primary">{value}</span>
+        </div>
+    );
+}
+
 export default function PropertyPage({ property }: PropertyPageProps) {
     const { props } = usePage();
     const flash = props.flash as { success?: string; error?: string } | undefined;
@@ -50,248 +118,217 @@ export default function PropertyPage({ property }: PropertyPageProps) {
     const isUnlocked = property.requires_unlock === false || hasUnlocked;
     const { currentLocale, isArabic } = useLocale();
     const { t } = useTranslations('pages');
+    const [copied, setCopied] = useState(false);
+
+    const title = isArabic && property.title_ar ? property.title_ar : property.title;
+    const description = isArabic && property.description_ar ? property.description_ar : property.description;
+    const locationLabel = isArabic ? property.property_location_ar : isUrl(property.property_location) ? undefined : property.property_location;
+    const pdfUrl = property.pdf ? `/storage/${property.pdf}` : null;
 
     const handleUnlock = (data: { name: string; phone: string; email: string }) => {
-        // Save unlock status to localStorage
         saveUnlockStatus(data, property.id);
     };
+
+    const translateOr = (key: string, fallback: string) => t(key) || fallback;
+
     const formatPropertyType = (type: string) => {
-        const translatedType = t(`property_type_${type}`);
-        if (translatedType) return translatedType;
-
-        const labels: { [key: string]: string } = {
-            sell: 'For Sale',
-            rent: 'For Rent',
-            investment: 'Investment',
-            share: 'Shared Ownership',
-        };
-        return labels[type] || type;
+        const labels: Record<string, string> = { sell: 'For Sale', rent: 'For Rent', investment: 'Investment', share: 'Shared Ownership' };
+        return translateOr(`property_type_${type}`, labels[type] || type);
     };
 
-    const formatPropertyDescription = (description: string) => {
-        const translatedDescription = t(`property_description_${description}`);
-        if (translatedDescription) return translatedDescription;
+    const formatPropertyDescription = (value: string) =>
+        translateOr(
+            `property_description_${value}`,
+            value
+                .replace('_', ' ')
+                .split(' ')
+                .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' '),
+        );
 
-        return description
-            .replace('_', ' ')
-            .split(' ')
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
-    };
-
-    const formatCapitalize = (text: string) => {
-        const translatedCategory = t(`property_category_${text}`);
-        if (translatedCategory) return translatedCategory;
-
-        return text.charAt(0).toUpperCase() + text.slice(1);
-    };
+    const formatCategory = (value: string) => translateOr(`property_category_${value}`, value.charAt(0).toUpperCase() + value.slice(1));
 
     const getGoogleMapsEmbedUrl = (locationUrl: string) => {
-        // Extract coordinates from Google Maps URL or return embed URL
         const coordMatch = locationUrl.match(/q=([^&]+)/);
-        if (coordMatch) {
-            return `https://maps.google.com/maps?q=${coordMatch[1]}&z=15&output=embed`;
-        }
-        return locationUrl;
+        return coordMatch ? `https://maps.google.com/maps?q=${coordMatch[1]}&z=15&output=embed` : locationUrl;
     };
 
-    const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', {
+    const formatDate = (dateString: string) =>
+        new Date(dateString).toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', {
+            numberingSystem: 'latn',
             year: 'numeric',
             month: 'long',
             day: 'numeric',
         });
+
+    const handleShare = async () => {
+        const url = window.location.href;
+        try {
+            if (navigator.share) {
+                await navigator.share({ title, url });
+                return;
+            }
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // The visitor closed the share sheet; nothing to do.
+        }
     };
 
-    // Reusable component for detail rows
-    const DetailRow = ({
-        label,
-        value,
-        isLast = false,
-        isLink = false,
-        href = '',
-    }: {
-        label: string;
-        value: string | React.ReactNode;
-        isLast?: boolean;
-        isLink?: boolean;
-        href?: string;
-    }) => (
-        <div className={`flex items-center justify-between py-6 ${!isLast ? 'border-b border-ui-3' : ''}`}>
-            <Text variant="bodyLarge" className="text-text-primary">
-                {label}
-            </Text>
-            {isLink ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="text-text-secondary transition-colors hover:text-text-primary">
-                    {value}
-                </a>
-            ) : (
-                <Text variant="bodyMedium" className="text-text-secondary">
-                    {value}
-                </Text>
-            )}
-        </div>
+    const pillClass =
+        'inline-flex min-h-11 items-center gap-2 rounded-full border border-ui-3 px-4 text-[15px] font-medium text-secondary transition-colors hover:border-secondary';
+
+    const lockedNote = (
+        <a href="#unlock" className="inline-flex items-center gap-2 text-sm font-medium text-primary-deep hover:text-secondary">
+            <LockSimpleIcon size={16} />
+            {isArabic ? 'سجّل بياناتك لقراءة المزيد وعرض الموقع والبروشور' : 'Share your details to read more and see the location and brochure'}
+        </a>
     );
+
     return (
         <AppLayout color="white" section="hero">
-            <Head title={`${isArabic && property.title_ar ? property.title_ar : property.title}`} />
+            <Head title={title} />
 
-            {/* Flash Messages */}
             {flash?.success && <div className="fixed top-4 right-4 z-50 rounded-lg bg-green-500 px-6 py-3 text-white shadow-lg">{flash.success}</div>}
             {flash?.error && <div className="fixed top-4 right-4 z-50 rounded-lg bg-red-500 px-6 py-3 text-white shadow-lg">{flash.error}</div>}
 
-            {/* Hero */}
-            <section id="hero" className="-mt-20 flex w-full max-w-6xl flex-col gap-10 px-4 pt-24 pb-24 sm:px-6 sm:pt-32 md:px-10 md:pt-52">
-                {/* Go Back */}
-                <div className="flex items-center justify-between">
-                    <div>
-                        <NavLink href="/properties" className="text-text-primary" arrow={true}>
-                            {t('go_back') || 'Go Back'}
-                        </NavLink>
-                    </div>
+            <section id="hero" className="-mt-20 flex w-full max-w-6xl flex-col gap-8 px-4 pt-24 pb-24 sm:px-6 sm:pt-32 md:gap-10 md:px-10 md:pt-44">
+                <div className="flex flex-col gap-4">
+                    <NavLink href="/properties" className="text-text-secondary" arrow={true}>
+                        {translateOr('go_back', 'Go Back')}
+                    </NavLink>
 
-                    {/* Unlock Status Indicator */}
-                    {/* <UnlockStatusBanner compact /> */}
-                </div>
-                <Text variant="heading2" className="max-w-6xl text-text-primary" as="h1">
-                    {isArabic && property.title_ar ? property.title_ar : property.title}
-                </Text>
-                <PropertyGallery images={isUnlocked ? property.images : property.images.slice(0, 1)} title={property.title} />
-                <div className="flex w-full flex-col gap-6 lg:flex-row">
-                    {/* Container */}
-                    <div className="flex h-fit w-full flex-col gap-6 overflow-hidden">
-                        {/* Property Type Tag */}
-                        <Tag variant="secondary" text={formatPropertyType(property.property_type)} />
+                    <div className="flex flex-wrap items-end justify-between gap-6">
+                        <div className="flex flex-col gap-3">
+                            <div className="flex flex-wrap gap-2">
+                                <span className="rounded-full bg-primary-soft px-3 py-1.5 text-[13px] font-semibold text-primary-deep">
+                                    {formatPropertyType(property.property_type)}
+                                </span>
+                                <span className="rounded-full bg-accent-soft px-3 py-1.5 text-[13px] font-semibold text-[#7a5f27]">
+                                    {formatCategory(property.property_category)}
+                                </span>
+                            </div>
+                            <Text variant="heading2" className="text-text-primary" as="h1">
+                                {title}
+                            </Text>
+                            {locationLabel && (
+                                <p className="flex items-center gap-2 text-base text-text-secondary sm:text-lg">
+                                    <MapPinIcon size={18} className="shrink-0" />
+                                    {locationLabel}
+                                </p>
+                            )}
+                        </div>
 
-                        {/* Location */}
-                        <div className="flex items-start gap-2.5">
-                            <MapPinIcon size={20} className="mt-1 flex-shrink-0" />
-                            <div className="flex flex-col gap-2">
-                                <Text variant="bodyLarge" className="text-text-primary">
-                                    {t('location') || 'Location'}
-                                </Text>
-                                <Text variant="bodyMedium" className="mb-2 text-text-secondary">
-                                    {isArabic && property.property_location_ar ? property.property_location_ar : property.property_location}
-                                </Text>
-                                <a
-                                    href={property.property_location}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-text-secondary transition-colors hover:text-text-primary"
-                                >
-                                    {t('view_on_maps') || 'View on Google Maps'}
+                        <div className="flex flex-wrap gap-2.5">
+                            {pdfUrl && isUnlocked && (
+                                <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className={pillClass}>
+                                    <DownloadSimpleIcon size={18} />
+                                    {isArabic ? 'البروشور PDF' : 'Brochure PDF'}
                                 </a>
-                            </div>
+                            )}
+                            {pdfUrl && !isUnlocked && (
+                                <a href="#unlock" className={pillClass}>
+                                    <LockSimpleIcon size={18} />
+                                    {isArabic ? 'البروشور PDF' : 'Brochure PDF'}
+                                </a>
+                            )}
+                            <button type="button" onClick={handleShare} className={pillClass}>
+                                <ShareNetworkIcon size={18} />
+                                {copied ? (isArabic ? 'تم نسخ الرابط' : 'Link copied') : isArabic ? 'مشاركة' : 'Share'}
+                            </button>
                         </div>
-
-                        {/* Property Description - Limited Preview */}
-                        {property.description && (
-                            <div className="flex flex-col gap-4">
-                                <Text variant="bodyLarge" className="text-text-primary">
-                                    {t('description') || 'Description'}
-                                </Text>
-                                {isUnlocked ? (
-                                    <div
-                                        className="prose prose-sm max-w-none text-text-secondary [&>blockquote]:border-l-4 [&>blockquote]:border-ui-3 [&>blockquote]:pl-4 [&>blockquote]:text-text-secondary [&>blockquote]:italic [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:text-text-primary [&>h3]:mt-3 [&>h3]:mb-2 [&>h3]:text-base [&>h3]:font-medium [&>h3]:text-text-primary [&>li]:mb-1 [&>ol]:mb-3 [&>p]:mb-3 [&>ul]:mb-3"
-                                        dangerouslySetInnerHTML={{
-                                            __html: isArabic && property.description_ar ? property.description_ar : property.description,
-                                        }}
-                                    />
-                                ) : (
-                                    <div className="relative prose prose-sm max-w-none text-text-secondary [&>blockquote]:border-l-4 [&>blockquote]:border-ui-3 [&>blockquote]:pl-4 [&>blockquote]:text-text-secondary [&>blockquote]:italic [&>h2]:mt-4 [&>h2]:mb-2 [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:text-text-primary [&>h3]:mt-3 [&>h3]:mb-2 [&>h3]:text-base [&>h3]:font-medium [&>h3]:text-text-primary [&>li]:mb-1 [&>ol]:mb-3 [&>p]:mb-3 [&>ul]:mb-3">
-                                        <div
-                                            className="max-h-24 overflow-hidden"
-                                            dangerouslySetInnerHTML={{
-                                                __html:
-                                                    (isArabic && property.description_ar
-                                                        ? property.description_ar
-                                                        : property.description || ''
-                                                    ).substring(0, 150) + '...',
-                                            }}
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ui-2" />
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Paywall Section */}
-                        {!isUnlocked && <PropertyPaywall propertyId={property.id} onUnlock={handleUnlock} />}
-
-                        {/* Pricing - Only show when unlocked */}
-                        {isUnlocked && (
-                            <Text variant="heading3" className="text-text-primary">
-                                {property.price_is_starting && (
-                                    <span className="me-2 text-lg font-normal text-text-secondary">{isArabic ? 'يبدأ من' : 'Starting from'}</span>
-                                )}
-                                <SarAmount value={Math.round(property.price)} locale={currentLocale} />
-                            </Text>
-                        )}
-
-                        {/* CTA - Only show when unlocked */}
-                        {isUnlocked && <Button text={t('request_quote') || 'Request a quote'} variant="secondary" href="/contact" />}
                     </div>
-
-                    {/* Details - Only show when unlocked */}
-                    {isUnlocked && (
-                        <div className="flex h-fit w-full flex-col gap-6 overflow-hidden rounded-2xl border border-ui-3 bg-ui-2 p-4 sm:p-6">
-                            <Text variant="heading3" className="w-full text-text-primary">
-                                {t('details') || 'Details'}
-                            </Text>
-                            <div className="flex flex-col gap-4">
-                                <DetailRow label={t('area') || 'Area'} value={`${property.property_area} m²`} />
-                                <DetailRow label={t('type') || 'Type'} value={formatPropertyDescription(property.property_description)} />
-                                <DetailRow label={t('category') || 'Category'} value={formatCapitalize(property.property_category)} />
-                                <DetailRow label={t('license') || 'License'} value={property.advertising_license_number} />
-                                {property.pdf && (
-                                    <DetailRow
-                                        label={t('documents') || 'Documents'}
-                                        value={t('view_pdf') || 'View PDF'}
-                                        isLink={true}
-                                        href={`/storage/${property.pdf}`}
-                                    />
-                                )}
-                                <DetailRow label={t('listed_date') || 'Listed Date'} value={formatDate(property.created_at)} isLast={true} />
-                            </div>
-                        </div>
-                    )}
                 </div>
 
-                {/* Project Video - Only show when unlocked */}
-                {isUnlocked && property.video && (
-                    <div className="flex w-full max-w-6xl flex-col gap-6">
-                        <Text variant="heading3" className="text-text-primary">
-                            {isArabic ? 'فيديو المشروع' : 'Project video'}
-                        </Text>
-                        <video
-                            src={property.video}
-                            poster={property.images[0]}
-                            controls
-                            playsInline
-                            preload="metadata"
-                            className="w-full rounded-2xl bg-black"
-                        />
-                    </div>
-                )}
+                <PropertyPhotoMosaic images={property.images} title={title} video={property.video} />
 
-                {/* Location Map - Only show when unlocked */}
-                {isUnlocked && (
-                    <div className="flex w-full max-w-6xl flex-col gap-6">
-                        <Text variant="heading3" className="text-text-primary">
-                            {t('location') || 'Location'}
-                        </Text>
-                        <div className="h-[400px] w-full overflow-hidden rounded-2xl">
-                            <iframe
-                                src={getGoogleMapsEmbedUrl(property.property_location)}
-                                style={{ height: '100%', width: '100%', border: '0px' }}
-                                className="rounded-2xl"
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                title={`Location of ${property.title}`}
+                <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
+                    <div className="flex min-w-0 flex-1 flex-col gap-12">
+                        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <StatCard
+                                label={property.price_is_starting ? (isArabic ? 'المساحة تبدأ من' : 'Area from') : translateOr('area', 'Area')}
+                                value={`${Number(property.property_area).toLocaleString('en-US')} ${isArabic ? 'م²' : 'm²'}`}
                             />
+                            <StatCard label={translateOr('type', 'Type')} value={formatPropertyDescription(property.property_description)} />
+                            <StatCard label={translateOr('category', 'Category')} value={formatCategory(property.property_category)} />
+                            <StatCard label={translateOr('license', 'License')} value={property.advertising_license_number} />
                         </div>
+
+                        {description && (
+                            <section className="flex flex-col gap-4">
+                                <SectionHeading>{isArabic ? 'عن المشروع' : 'About the property'}</SectionHeading>
+                                <PropertyDescription html={description} isLocked={!isUnlocked} />
+                            </section>
+                        )}
+
+                        {!isUnlocked && (
+                            <div id="unlock" className="-mt-6 scroll-mt-28">
+                                <PropertyPaywall propertyId={property.id} onUnlock={handleUnlock} />
+                            </div>
+                        )}
+
+                        {isUnlocked && (
+                            <section id="location" className="flex scroll-mt-28 flex-col gap-4">
+                                <SectionHeading>{translateOr('location', 'Location')}</SectionHeading>
+                                <div className="h-[320px] w-full overflow-hidden rounded-2xl sm:h-[400px]">
+                                    <iframe
+                                        src={getGoogleMapsEmbedUrl(property.property_location)}
+                                        className="h-full w-full border-0"
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        title={`${isArabic ? 'موقع' : 'Location of'} ${title}`}
+                                    />
+                                </div>
+                                {isUrl(property.property_location) && (
+                                    <a
+                                        href={property.property_location}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 self-start text-[15px] font-medium text-primary-deep hover:text-secondary"
+                                    >
+                                        <MapPinIcon size={18} />
+                                        {translateOr('view_on_maps', 'View on Google Maps')}
+                                    </a>
+                                )}
+                            </section>
+                        )}
                     </div>
-                )}
+
+                    <aside className="flex w-full flex-col gap-4 lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0">
+                        <div className="flex flex-col gap-5 rounded-[20px] border border-ui-3 bg-ui-1 p-6 shadow-[0_10px_30px_rgba(18,56,70,0.08)]">
+                            <div className="flex flex-col gap-1">
+                                {property.price_is_starting && (
+                                    <span className="text-sm text-text-secondary">{isArabic ? 'يبدأ من' : 'Starting from'}</span>
+                                )}
+                                <span className="font-serif text-[34px] leading-tight text-secondary">
+                                    <SarAmount value={Math.round(property.price)} locale={currentLocale} />
+                                </span>
+                            </div>
+                            <div className="flex flex-col gap-2.5">
+                                <InfoRow label={translateOr('type', 'Type')} value={formatPropertyDescription(property.property_description)} />
+                                <InfoRow label={translateOr('category', 'Category')} value={formatCategory(property.property_category)} />
+                                <InfoRow label={translateOr('listed_date', 'Listed Date')} value={formatDate(property.created_at)} />
+                            </div>
+                            <Link
+                                href="/contact"
+                                className="flex min-h-12 items-center justify-center rounded-full bg-secondary px-5 text-base font-semibold text-ui-1 transition-colors hover:bg-primary-deep"
+                            >
+                                {translateOr('request_quote', 'Request a quote')}
+                            </Link>
+                            <a
+                                href={SALES_WHATSAPP_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-secondary px-5 text-base font-semibold text-secondary transition-colors hover:bg-secondary hover:text-ui-1"
+                            >
+                                <WhatsappLogoIcon size={20} />
+                                {isArabic ? 'تواصل عبر واتساب' : 'WhatsApp sales'}
+                            </a>
+                            {!isUnlocked && (pdfUrl || property.property_location) && lockedNote}
+                        </div>
+                    </aside>
+                </div>
             </section>
         </AppLayout>
     );

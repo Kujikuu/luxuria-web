@@ -47,6 +47,7 @@ export function formatNumber(value: number | string | null | undefined, locale: 
 
     return new Intl.NumberFormat(locale, {
         maximumFractionDigits: 0,
+        numberingSystem: 'latn',
     }).format(Number(value));
 }
 
@@ -55,7 +56,7 @@ export function formatPercent(value: number | string | null | undefined, locale:
         return '';
     }
 
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(Number(value))}%`;
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1, numberingSystem: 'latn' }).format(Number(value))}%`;
 }
 
 export function localizedLocation(opportunity: DealioOpportunity, isArabic: boolean): string {

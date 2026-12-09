@@ -22,6 +22,7 @@ function formatAmount(
     return new Intl.NumberFormat(locale, {
         maximumFractionDigits,
         notation,
+        numberingSystem: 'latn',
     }).format(Number(value));
 }
 

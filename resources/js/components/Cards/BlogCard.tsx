@@ -62,6 +62,7 @@ function BlogCardLarge({
 
                                           // After 2 days, show real date
                                           return postDate.toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', {
+                                              numberingSystem: 'latn',
                                               year: 'numeric',
                                               month: 'long',
                                               day: 'numeric',
@@ -78,7 +79,9 @@ function BlogCardLarge({
                             <Text variant="bodyLarge" className="text-text-secondary">
                                 {isArabic && description_ar
                                     ? description_ar
-                                    : description || t('default_blog_description') || 'Luxury homebuyers and sellers are navigating changing market conditions'}
+                                    : description ||
+                                      t('default_blog_description') ||
+                                      'Luxury homebuyers and sellers are navigating changing market conditions'}
                             </Text>
                         </div>
                     </div>
@@ -141,6 +144,7 @@ function BlogCardMedium({ img, date, title, title_ar, href }: BlogCardMediumProp
 
                                   // After 2 days, show real date
                                   return postDate.toLocaleDateString(isArabic ? 'ar-SA' : 'en-US', {
+                                      numberingSystem: 'latn',
                                       year: 'numeric',
                                       month: 'long',
                                       day: 'numeric',
