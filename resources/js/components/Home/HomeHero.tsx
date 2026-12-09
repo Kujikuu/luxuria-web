@@ -120,7 +120,7 @@ export default function HomeHero() {
                             <Button text={t('explore_more') || 'Explore more'} onClick={scrollPastHero} />
                             <Button
                                 text={t('download_profile') || 'Company Profile'}
-                                href="/storage/luxuria-company-profile.pdf?v=2026-12"
+                                href="/storage/luxuria-company-profile.pdf?v=2026-12-2"
                                 download="LUXURIA-Company-Profile.pdf"
                                 variant="outline"
                                 icon={<DownloadSimpleIcon />}

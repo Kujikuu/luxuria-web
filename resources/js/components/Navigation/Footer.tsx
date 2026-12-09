@@ -24,7 +24,7 @@ export default function Footer() {
                                     className="w-fit text-ui-1 hover:underline"
                                     asChild
                                 >
-                                    <a href="/storage/luxuria-company-profile.pdf?v=2026-12" download="LUXURIA-Company-Profile.pdf" className="flex items-center gap-2">
+                                    <a href="/storage/luxuria-company-profile.pdf?v=2026-12-2" download="LUXURIA-Company-Profile.pdf" className="flex items-center gap-2">
                                         <DownloadSimpleIcon size={16} />
                                         {t('download_pdf') || 'Download PDF'}
                                     </a>
