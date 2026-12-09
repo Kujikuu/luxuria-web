@@ -7,7 +7,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ $meta['title'] ?? config('app.name', 'Laravel') }}</title>
+        <meta name="description" content="{{ $meta['description'] }}">
+        <link rel="canonical" href="{{ $meta['url'] }}">
+        @foreach ($meta['alternates'] as $hreflang => $href)
+            <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">
+        @endforeach
+
+        <meta property="og:type" content="{{ $meta['type'] }}">
+        <meta property="og:site_name" content="{{ config('app.name') }}">
+        <meta property="og:title" content="{{ $meta['title'] }}">
+        <meta property="og:description" content="{{ $meta['description'] }}">
+        <meta property="og:url" content="{{ $meta['url'] }}">
+        <meta property="og:image" content="{{ $meta['image'] }}">
+        <meta property="og:image:secure_url" content="{{ $meta['image'] }}">
+        <meta property="og:image:width" content="{{ $meta['image_width'] }}">
+        <meta property="og:image:height" content="{{ $meta['image_height'] }}">
+        <meta property="og:image:alt" content="{{ $meta['image_alt'] }}">
+        <meta property="og:locale" content="{{ $meta['locale'] }}">
+        <meta property="og:locale:alternate" content="{{ $meta['alternate_locale'] }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $meta['title'] }}">
+        <meta name="twitter:description" content="{{ $meta['description'] }}">
+        <meta name="twitter:image" content="{{ $meta['image'] }}">
+        @if ($meta['json_ld'])
+            <script type="application/ld+json">{!! json_encode($meta['json_ld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        @endif
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">

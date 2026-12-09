@@ -12,7 +12,9 @@ use App\Observers\FaqObserver;
 use App\Observers\FeatureObserver;
 use App\Observers\PropertyObserver;
 use App\Observers\TranslationObserver;
+use App\Services\PropertySeo;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,6 +33,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('promote-contact-lead', fn (User $user, ContactInquiry $lead): bool => in_array((int) $user->getKey(), config('contact-leads.approver_ids', []), true));
+
+        View::composer('app', function (\Illuminate\View\View $view): void {
+            if (! isset($view->getData()['meta'])) {
+                $view->with('meta', app(PropertySeo::class)->defaults());
+            }
+        });
 
         // Register model observers
         Faq::observe(FaqObserver::class);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Property;
+use App\Services\PropertySeo;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -86,6 +87,7 @@ class PropertyController extends Controller
         }
 
         $property = Property::published()->where('slug', $slug)->firstOrFail();
+        $meta = app(PropertySeo::class)->forProperty($property);
 
         // Format image URLs for frontend access
         if ($property->images) {
@@ -105,7 +107,7 @@ class PropertyController extends Controller
 
         return Inertia::render('Properties/Show', [
             'property' => $property,
-        ]);
+        ])->withViewData(['meta' => $meta]);
     }
 
     public static function getFeaturedProperties()
