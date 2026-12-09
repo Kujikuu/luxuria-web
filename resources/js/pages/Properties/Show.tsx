@@ -7,7 +7,18 @@ import { useLocale, useTranslations } from '@/hooks/useLocalization';
 import { usePropertiesUnlock } from '@/hooks/usePropertiesUnlock';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { DownloadSimpleIcon, LockSimpleIcon, MapPinIcon, ShareNetworkIcon, WhatsappLogoIcon } from '@phosphor-icons/react';
+import {
+    BuildingsIcon,
+    CertificateIcon,
+    DownloadSimpleIcon,
+    LockSimpleIcon,
+    MapPinIcon,
+    RulerIcon,
+    ShareNetworkIcon,
+    TagIcon,
+    WhatsappLogoIcon,
+    type Icon as PhosphorIcon,
+} from '@phosphor-icons/react';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 interface Property {
@@ -93,11 +104,16 @@ function SectionHeading({ children }: { children: ReactNode }) {
     );
 }
 
-function StatCard({ label, value }: { label: string; value: ReactNode }) {
+function StatCard({ label, value, icon: Icon }: { label: string; value: ReactNode; icon: PhosphorIcon }) {
     return (
-        <div className="flex flex-col gap-1.5 rounded-2xl bg-ui-2 p-4 sm:p-5">
-            <span className="text-sm text-text-secondary">{label}</span>
-            <span className="font-serif text-xl leading-tight break-words text-text-primary sm:text-2xl">{value}</span>
+        <div className="flex min-w-0 flex-col gap-2.5 rounded-2xl bg-ui-2 p-4">
+            <div className="flex items-center gap-2">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ui-1 text-primary-deep">
+                    <Icon size={17} weight="duotone" />
+                </span>
+                <span className="truncate text-[13px] text-text-secondary">{label}</span>
+            </div>
+            <span className="truncate font-serif text-lg leading-tight whitespace-nowrap text-text-primary sm:text-xl">{value}</span>
         </div>
     );
 }
@@ -247,12 +263,21 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                     <div className="flex min-w-0 flex-1 flex-col gap-12">
                         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                             <StatCard
+                                icon={RulerIcon}
                                 label={property.price_is_starting ? (isArabic ? 'المساحة تبدأ من' : 'Area from') : translateOr('area', 'Area')}
                                 value={`${Number(property.property_area).toLocaleString('en-US')} ${isArabic ? 'م²' : 'm²'}`}
                             />
-                            <StatCard label={translateOr('type', 'Type')} value={formatPropertyDescription(property.property_description)} />
-                            <StatCard label={translateOr('category', 'Category')} value={formatCategory(property.property_category)} />
-                            <StatCard label={translateOr('license', 'License')} value={property.advertising_license_number} />
+                            <StatCard
+                                icon={BuildingsIcon}
+                                label={translateOr('type', 'Type')}
+                                value={formatPropertyDescription(property.property_description)}
+                            />
+                            <StatCard icon={TagIcon} label={translateOr('category', 'Category')} value={formatCategory(property.property_category)} />
+                            <StatCard
+                                icon={CertificateIcon}
+                                label={isArabic ? 'ترخيص فال' : 'FAL license'}
+                                value={property.advertising_license_number}
+                            />
                         </div>
 
                         {description && (
