@@ -62,6 +62,21 @@ class SystemSettingsHelper
     }
 
     /**
+     * Published team members for the About page, in display order.
+     *
+     * @return list<array{id: int, name: string, role: string, image: string}>
+     */
+    public static function getLocalizedTeamMembers(?string $locale = null): array
+    {
+        return \App\Models\TeamMember::query()
+            ->active()
+            ->ordered()
+            ->get()
+            ->map(fn (\App\Models\TeamMember $member): array => $member->toLocalizedCard($locale))
+            ->all();
+    }
+
+    /**
      * Get localized FAQs
      */
     public static function getLocalizedFaqs(?string $locale = null): SupportCollection

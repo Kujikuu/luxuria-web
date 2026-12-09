@@ -78,6 +78,7 @@ Route::get('/ventra/{slug}', function (string $slug) {
 Route::get('/about', function () {
     return Inertia::render('About', [
         'faqs' => \App\Helpers\SystemSettingsHelper::getLocalizedFaqs(),
+        'teamMembers' => \App\Helpers\SystemSettingsHelper::getLocalizedTeamMembers(),
     ]);
 })->name('about');
 
@@ -157,6 +158,7 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'ar|he|fa|ur']], f
     Route::get('/about', function () {
         return Inertia::render('About', [
             'faqs' => \App\Helpers\SystemSettingsHelper::getLocalizedFaqs(),
+            'teamMembers' => \App\Helpers\SystemSettingsHelper::getLocalizedTeamMembers(),
         ]);
     })->name('localized.about');
 

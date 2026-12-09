@@ -9,7 +9,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import '@/../css/slick-theme.css';
 import { ArrowRightIcon, ArrowLeftIcon } from "@phosphor-icons/react";
-import AgentCard from "@/components/Cards/AgentCard";
+import TeamSection, { type TeamMember } from "@/components/About/TeamSection";
 import HomeFaqs from "@/components/Home/HomeFaqs";
 import FeatureCard from "@/components/Cards/FeatureCard";
 import { useTranslations } from "@/hooks/useLocalization";
@@ -23,9 +23,10 @@ interface FaqItem {
 
 interface AboutPageProps {
     faqs?: FaqItem[];
+    teamMembers?: TeamMember[];
 }
 
-export default function AboutPage({ faqs }: AboutPageProps) {
+export default function AboutPage({ faqs, teamMembers = [] }: AboutPageProps) {
     const { t } = useTranslations('pages');
     const { t: tc } = useTranslations('common');
     
@@ -149,45 +150,7 @@ export default function AboutPage({ faqs }: AboutPageProps) {
             </section>
 
             {/* Our Team */}
-            <section className="flex flex-col gap-6 bg-ui-3 sm:gap-8 md:gap-10 py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-10 items-center justify-center w-full">
-                <div className="flex gap-6 w-full max-w-6xl">
-                    {/* Header */}
-                    <div className="flex flex-col gap-4 sm:gap-6 w-full h-max">
-
-                        <div className="flex">
-                            <Tag text={t('team_tag')} />
-                        </div>
-
-                        <div className="flex flex-col gap-4 sm:gap-6">
-                            <Text variant="heading2" className="text-text-primary">
-                                {t('team_title')}
-                            </Text>
-                            <Text variant="bodyLarge" className="text-text-secondary max-w-[400px]">
-                            {t('team_subtitle')}
-                            </Text>
-                        </div>
-                    </div>
-
-                    {/* Team Members with AgentCard */}
-                    <div className="w-full grid grid-cols-2 gap-6">
-                        <div className="col-span-1 w-auto">
-                            <AgentCard
-                                img="https://framerusercontent.com/images/nV5khFPcsJzJ1tk6zisRyfQ0NYQ.jpg?width=400&height=400"
-                                role="Founder & CEO"
-                                title="Yousef Alharbi"
-                            />
-                        </div>
-                        {/* <div className="col-span-1 w-auto">
-                            <AgentCard
-                                img="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
-                                role="Real Estate Agent"
-                                title="John Doe"
-                                href="#"
-                            />
-                        </div> */}
-                    </div>
-                </div>
-            </section>
+            <TeamSection members={teamMembers} tag={t('team_tag')} title={t('team_title')} subtitle={t('team_subtitle')} />
 
             {/* Faqs */}
             <HomeFaqs faqs={faqs} />
