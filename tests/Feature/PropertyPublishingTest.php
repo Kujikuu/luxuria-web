@@ -47,3 +47,26 @@ it('rejects inquiries for unpublished properties', function () {
 it('publishes new properties by default', function () {
     expect(Property::factory()->create()->fresh()->is_published)->toBeTrue();
 });
+
+it('sends the video url and starting price flag to the property page', function () {
+    $property = Property::factory()->create([
+        'is_published' => true,
+        'video' => 'property-videos/tour.mp4',
+        'price_is_starting' => true,
+    ]);
+
+    $this->get(route('properties.show', $property->slug))
+        ->assertSuccessful()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('property.video', '/storage/property-videos/tour.mp4')
+            ->where('property.price_is_starting', true));
+});
+
+it('leaves the video empty when a property has none', function () {
+    $property = Property::factory()->create(['is_published' => true]);
+
+    $this->get(route('properties.show', $property->slug))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('property.video', null)
+            ->where('property.price_is_starting', false));
+});

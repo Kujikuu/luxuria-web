@@ -99,6 +99,10 @@ class PropertyController extends Controller
             }, $property->images);
         }
 
+        if ($property->video) {
+            $property->video = '/storage/'.$property->video;
+        }
+
         return Inertia::render('Properties/Show', [
             'property' => $property,
         ]);

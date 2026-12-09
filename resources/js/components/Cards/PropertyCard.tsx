@@ -14,11 +14,12 @@ interface PropertyCardProps {
     name: string;
     name_ar?: string;
     price: number;
+    priceIsStarting?: boolean;
     area: number;
     propertyType: string;
 }
 
-export default function PropertyCard({ href, img, name, name_ar, price, area, propertyType }: PropertyCardProps) {
+export default function PropertyCard({ href, img, name, name_ar, price, priceIsStarting = false, area, propertyType }: PropertyCardProps) {
     const [isHovered, setIsHovered] = useState(false);
     const { currentLocale, isArabic } = useLocale();
     const { t } = useTranslations('components');
@@ -63,6 +64,7 @@ export default function PropertyCard({ href, img, name, name_ar, price, area, pr
                         {isArabic && name_ar ? name_ar : name}
                     </Text>
                     <Text variant="heading4" className="text-text-primary">
+                        {priceIsStarting && <span className="me-1.5 text-base font-normal text-text-secondary">{isArabic ? 'يبدأ من' : 'Starting from'}</span>}
                         <SarAmount value={Math.round(price)} locale={currentLocale} />
                     </Text>
                     <div className="flex items-center gap-3 text-sm sm:gap-4 sm:text-base md:gap-6">

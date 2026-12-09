@@ -13,6 +13,7 @@ interface Property {
     property_area: number;
     images: string[];
     price: number;
+    price_is_starting?: boolean;
 }
 
 interface HomePropertiesProps {
@@ -47,6 +48,7 @@ export default function HomeProperties({ properties }: HomePropertiesProps) {
                                 name={property.title}
                                 name_ar={property.title_ar}
                                 price={property.price}
+                                priceIsStarting={property.price_is_starting}
                                 area={property.property_area}
                                 propertyType={property.property_type}
                             />

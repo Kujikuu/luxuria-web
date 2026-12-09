@@ -25,6 +25,8 @@ interface Property {
     property_location_ar?: string;
     images: string[];
     price: number;
+    price_is_starting?: boolean;
+    video?: string;
     advertising_license_number: string;
     pdf?: string;
     created_at: string;
@@ -220,6 +222,9 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                         {/* Pricing - Only show when unlocked */}
                         {isUnlocked && (
                             <Text variant="heading3" className="text-text-primary">
+                                {property.price_is_starting && (
+                                    <span className="me-2 text-lg font-normal text-text-secondary">{isArabic ? 'يبدأ من' : 'Starting from'}</span>
+                                )}
                                 <SarAmount value={Math.round(property.price)} locale={currentLocale} />
                             </Text>
                         )}
@@ -269,6 +274,23 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                                 />
                             ))}
                         </div>
+                    </div>
+                )}
+
+                {/* Project Video - Only show when unlocked */}
+                {isUnlocked && property.video && (
+                    <div className="flex w-full max-w-6xl flex-col gap-6">
+                        <Text variant="heading3" className="text-text-primary">
+                            {isArabic ? 'فيديو المشروع' : 'Project video'}
+                        </Text>
+                        <video
+                            src={property.video}
+                            poster={property.images[0]}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            className="w-full rounded-2xl bg-black"
+                        />
                     </div>
                 )}
 

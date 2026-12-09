@@ -72,6 +72,10 @@ class PropertyForm
                                             ])
                                             ->placeholder('Enter detailed property description...')
                                             ->helperText('Add a detailed description with formatting (optional)'),
+                                        Toggle::make('price_is_starting')
+                                            ->label('Price is a starting price')
+                                            ->helperText('Shows "Starting from" before the price')
+                                            ->default(false),
                                         Toggle::make('is_published')
                                             ->label('Published')
                                             ->helperText('Only published properties appear on the website')
@@ -218,6 +222,13 @@ class PropertyForm
                             ->directory('property-documents')
                             ->visibility('public')
                             ->helperText('Upload property brochure, floor plans, or other documents (PDF only)'),
+                        FileUpload::make('video')
+                            ->acceptedFileTypes(['video/mp4', 'video/webm'])
+                            ->maxSize(51200)
+                            ->disk('public')
+                            ->directory('property-videos')
+                            ->visibility('public')
+                            ->helperText('Optional project video (MP4 or WebM, up to 50 MB)'),
                     ])
                     ->columnSpan(3)
                     ->collapsible(),

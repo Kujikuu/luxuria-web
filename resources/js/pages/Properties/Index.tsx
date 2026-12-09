@@ -21,6 +21,7 @@ interface Property {
     property_location_ar?: string;
     images: string[];
     price: number;
+    price_is_starting?: boolean;
     advertising_license_number: string;
     pdf?: string;
     created_at: string;
@@ -110,6 +111,7 @@ export default function PropertiesPage({ properties, filters, propertyTypes, pro
                                     name={property.title}
                                     name_ar={property.title_ar}
                                     price={property.price}
+                                    priceIsStarting={property.price_is_starting}
                                     area={property.property_area}
                                     propertyType={property.property_type}
                                 />

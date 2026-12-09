@@ -25,8 +25,10 @@ class Property extends Model
         'property_location_ar',
         'images',
         'price',
+        'price_is_starting',
         'advertising_license_number',
         'pdf',
+        'video',
         'featured',
         'is_published',
     ];
@@ -37,6 +39,7 @@ class Property extends Model
             'images' => 'array',
             'property_area' => 'decimal:2',
             'price' => 'decimal:2',
+            'price_is_starting' => 'boolean',
             'featured' => 'boolean',
             'is_published' => 'boolean',
         ];
