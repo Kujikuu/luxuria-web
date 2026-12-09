@@ -1,6 +1,8 @@
 import { useTranslations } from '@/hooks/useLocalization';
 import Button from '../Buttons/Button';
 import PropertyCard from '../Cards/PropertyCard';
+import { propertyGridClass } from '../Cards/propertyGrid';
+import PropertiesEmptyState from '../PropertiesEmptyState';
 import { Text } from '../Typography';
 
 interface Property {
@@ -13,6 +15,10 @@ interface Property {
     images: string[];
     price: number;
     price_is_starting?: boolean;
+    featured?: boolean;
+    description?: string;
+    description_ar?: string;
+    property_location_ar?: string;
 }
 
 interface HomePropertiesProps {
@@ -41,7 +47,7 @@ export default function HomeProperties({ properties }: HomePropertiesProps) {
             {/* Container */}
             <div className="w-full">
                 {properties.length > 0 ? (
-                    <div className="relative grid w-full grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+                    <div className={`relative grid w-full gap-4 sm:gap-6 ${propertyGridClass(properties.length)}`}>
                         {properties.map((property) => (
                             <PropertyCard
                                 key={property.id}
@@ -52,20 +58,18 @@ export default function HomeProperties({ properties }: HomePropertiesProps) {
                                 name_ar={property.title_ar}
                                 price={property.price}
                                 priceIsStarting={property.price_is_starting}
+                                wide={properties.length === 1}
+                                featured={!!property.featured}
+                                description={property.description}
+                                description_ar={property.description_ar}
+                                location_ar={property.property_location_ar}
                                 area={property.property_area}
                                 propertyType={property.property_type}
                             />
                         ))}
                     </div>
                 ) : (
-                    <div className="flex flex-col items-center justify-center py-16">
-                        <Text variant="heading4" className="mb-4 text-text-primary">
-                            {t('no_properties_available') || 'No properties available'}
-                        </Text>
-                        <Text variant="bodyLarge" className="text-center text-text-secondary">
-                            {t('check_back_soon') || 'Check back soon for new property listings'}
-                        </Text>
-                    </div>
+                    <PropertiesEmptyState />
                 )}
             </div>
         </section>

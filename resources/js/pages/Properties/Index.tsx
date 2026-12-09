@@ -1,4 +1,6 @@
 import PropertyCard from '@/components/Cards/PropertyCard';
+import { propertyGridClass } from '@/components/Cards/propertyGrid';
+import PropertiesEmptyState from '@/components/PropertiesEmptyState';
 import PropertyPagination from '@/components/PropertyPagination';
 import PropertySearch from '@/components/PropertySearch';
 import { Text } from '@/components/Typography';
@@ -22,6 +24,7 @@ interface Property {
     images: string[];
     price: number;
     price_is_starting?: boolean;
+    featured?: boolean;
     advertising_license_number: string;
     pdf?: string;
     created_at: string;
@@ -102,7 +105,7 @@ export default function PropertiesPage({ properties, filters, propertyTypes, pro
                 {/* Properties Grid */}
                 <div className="w-full max-w-6xl">
                     {properties.data.length > 0 ? (
-                        <div className="relative grid w-full grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+                        <div className={`relative grid w-full gap-4 sm:gap-6 ${propertyGridClass(properties.data.length)}`}>
                             {properties.data.map((property) => (
                                 <PropertyCard
                                     key={property.id}
@@ -113,22 +116,20 @@ export default function PropertiesPage({ properties, filters, propertyTypes, pro
                                     name_ar={property.title_ar}
                                     price={property.price}
                                     priceIsStarting={property.price_is_starting}
+                                    wide={properties.data.length === 1}
+                                    featured={!!property.featured}
+                                    description={property.description}
+                                    description_ar={property.description_ar}
+                                    location_ar={property.property_location_ar}
                                     area={property.property_area}
                                     propertyType={property.property_type}
                                 />
                             ))}
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-16">
-                            <Text variant="heading4" className="mb-4 text-text-primary">
-                                {t('no_properties_found')}
-                            </Text>
-                            <Text variant="bodyLarge" className="text-center text-text-secondary">
-                                {filters.search || filters.property_type || filters.property_category || filters.property_description
-                                    ? t('try_adjusting_filters') || 'Try adjusting your search criteria or filters'
-                                    : t('no_properties_available') || 'No properties are available at the moment'}
-                            </Text>
-                        </div>
+                        <PropertiesEmptyState
+                            isFiltered={!!(filters.search || filters.property_type || filters.property_category || filters.property_description)}
+                        />
                     )}
                 </div>
 
