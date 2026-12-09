@@ -142,7 +142,7 @@ export default function AboutPage({ faqs, teamMembers = [] }: AboutPageProps) {
 
             {/* Details */}
             <section className="flex gap-6 sm:gap-8 md:gap-10 py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-10 items-start justify-center w-full">
-                <div className="flex flex-col md:flex-row gap-6 max-w-5xl px-12">
+                <div className="grid w-full max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6 lg:px-12">
                     <DetailCard iconName="ArrowLineUpRightIcon" title={t('detail_innovation_title')} description={t('detail_innovation_description')} />
                     <DetailCard iconName="UserIcon" title={t('detail_client_centered_title')} description={t('detail_client_centered_description')} />
                     <DetailCard iconName="HandShakeIcon" title={t('detail_expertise_title')} description={t('detail_expertise_description')} />

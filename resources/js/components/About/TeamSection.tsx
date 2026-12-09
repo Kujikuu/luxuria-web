@@ -62,22 +62,25 @@ export default function TeamSection({ members, tag, title, subtitle }: TeamSecti
     }
 
     return (
-        <section className="flex w-full flex-col items-center justify-center gap-6 bg-ui-3 px-4 py-12 sm:gap-8 sm:px-6 sm:py-16 md:gap-10 md:px-10 md:py-24">
-            <div className="flex w-full max-w-6xl flex-col gap-6 md:flex-row">
-                <div className="flex h-max w-full flex-col gap-4 sm:gap-6 md:w-1/2">
-                    <div className="flex">
-                        <Tag text={tag} />
-                    </div>
+        <section className="flex w-full flex-col items-center justify-center overflow-hidden bg-ui-3 px-4 py-12 sm:px-6 sm:py-16 md:px-10 md:py-24">
+            <div className="flex w-full max-w-6xl flex-col gap-8 md:gap-10">
+                <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                     <div className="flex flex-col gap-4 sm:gap-6">
+                        <div className="flex">
+                            <Tag text={tag} />
+                        </div>
                         <Text variant="heading2" className="text-text-primary">
                             {title}
                         </Text>
-                        <Text variant="bodyLarge" className="max-w-[400px] text-text-secondary">
+                        <Text variant="bodyLarge" className="max-w-[440px] text-text-secondary">
                             {subtitle}
                         </Text>
                     </div>
                     {isScrollable && (
-                        <div className="flex items-center gap-3">
+                        <div className="flex shrink-0 items-center gap-3">
+                            <span className="min-w-12 text-center text-sm text-text-secondary tabular-nums" aria-live="polite">
+                                {selected + 1} / {snapCount}
+                            </span>
                             <button
                                 type="button"
                                 onClick={() => embla?.scrollPrev()}
@@ -96,17 +99,17 @@ export default function TeamSection({ members, tag, title, subtitle }: TeamSecti
                             >
                                 <NextIcon size={18} />
                             </button>
-                            <span className="min-w-12 text-sm text-text-secondary tabular-nums" aria-live="polite">
-                                {selected + 1} / {snapCount}
-                            </span>
                         </div>
                     )}
                 </div>
 
-                <div ref={viewportRef} className="w-full overflow-hidden md:w-1/2" dir={isArabic ? 'rtl' : 'ltr'}>
-                    <div className="-ms-6 flex">
+                <div ref={viewportRef} className="w-full overflow-hidden" dir={isArabic ? 'rtl' : 'ltr'}>
+                    <div className="flex gap-4 sm:gap-6">
                         {members.map((member) => (
-                            <div key={member.id} className="min-w-0 flex-[0_0_85%] ps-6 sm:flex-[0_0_50%]">
+                            <div
+                                key={member.id}
+                                className="min-w-0 flex-[0_0_82%] sm:flex-[0_0_calc((100%-1.5rem)/2)] lg:flex-[0_0_calc((100%-3rem)/3)]"
+                            >
                                 <AgentCard img={member.image} role={member.role} title={member.name} />
                             </div>
                         ))}
