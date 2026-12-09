@@ -70,3 +70,15 @@ it('leaves the video empty when a property has none', function () {
             ->where('property.video', null)
             ->where('property.price_is_starting', false));
 });
+
+it('hides details behind the contact form by default', function () {
+    expect(Property::factory()->create()->fresh()->requires_unlock)->toBeTrue();
+});
+
+it('tells the property page when details are open to everyone', function () {
+    $property = Property::factory()->create(['is_published' => true, 'requires_unlock' => false]);
+
+    $this->get(route('properties.show', $property->slug))
+        ->assertSuccessful()
+        ->assertInertia(fn (Assert $page) => $page->where('property.requires_unlock', false));
+});

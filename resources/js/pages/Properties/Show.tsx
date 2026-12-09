@@ -1,5 +1,6 @@
 import Button from '@/components/Buttons/Button';
 import { NavLink } from '@/components/Navigation/NavLink';
+import PropertyGallery from '@/components/PropertyGallery';
 import PropertyPaywall from '@/components/PropertyPaywall';
 import SarAmount from '@/components/SarAmount';
 import Tag from '@/components/Tag';
@@ -26,6 +27,7 @@ interface Property {
     images: string[];
     price: number;
     price_is_starting?: boolean;
+    requires_unlock?: boolean;
     video?: string;
     advertising_license_number: string;
     pdf?: string;
@@ -44,7 +46,8 @@ interface PropertyPageProps {
 export default function PropertyPage({ property }: PropertyPageProps) {
     const { props } = usePage();
     const flash = props.flash as { success?: string; error?: string } | undefined;
-    const { isUnlocked, unlockData, saveUnlockStatus, getRemainingDays } = usePropertiesUnlock();
+    const { isUnlocked: hasUnlocked, saveUnlockStatus } = usePropertiesUnlock();
+    const isUnlocked = property.requires_unlock === false || hasUnlocked;
     const { currentLocale, isArabic } = useLocale();
     const { t } = useTranslations('pages');
 
@@ -153,11 +156,7 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                 <Text variant="heading2" className="max-w-6xl text-text-primary" as="h1">
                     {isArabic && property.title_ar ? property.title_ar : property.title}
                 </Text>
-                <img
-                    src={property.images[0] || '/assets/images/img-placeholder.png'}
-                    alt={property.title}
-                    className="h-[300px] w-full max-w-6xl rounded-2xl object-cover sm:h-[400px] md:h-[500px]"
-                />
+                <PropertyGallery images={isUnlocked ? property.images : property.images.slice(0, 1)} title={property.title} />
                 <div className="flex w-full flex-col gap-6 lg:flex-row">
                     {/* Container */}
                     <div className="flex h-fit w-full flex-col gap-6 overflow-hidden">
@@ -257,25 +256,6 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                         </div>
                     )}
                 </div>
-
-                {/* Image Gallery - Only show when unlocked */}
-                {isUnlocked && property.images.length > 1 && (
-                    <div className="flex w-full max-w-6xl flex-col gap-6">
-                        <Text variant="heading3" className="text-text-primary">
-                            {t('gallery') || 'Gallery'}
-                        </Text>
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                            {property.images.slice(1).map((image, index) => (
-                                <img
-                                    key={index}
-                                    src={image}
-                                    alt={`${property.title} - Image ${index + 2}`}
-                                    className="h-[300px] w-full rounded-2xl object-cover sm:h-[400px]"
-                                />
-                            ))}
-                        </div>
-                    </div>
-                )}
 
                 {/* Project Video - Only show when unlocked */}
                 {isUnlocked && property.video && (

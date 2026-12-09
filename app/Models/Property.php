@@ -31,6 +31,7 @@ class Property extends Model
         'video',
         'featured',
         'is_published',
+        'requires_unlock',
     ];
 
     protected function casts(): array
@@ -42,6 +43,7 @@ class Property extends Model
             'price_is_starting' => 'boolean',
             'featured' => 'boolean',
             'is_published' => 'boolean',
+            'requires_unlock' => 'boolean',
         ];
     }
 

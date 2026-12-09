@@ -80,6 +80,10 @@ class PropertyForm
                                             ->label('Published')
                                             ->helperText('Only published properties appear on the website')
                                             ->default(true),
+                                        Toggle::make('requires_unlock')
+                                            ->label('Hide details behind contact form')
+                                            ->helperText('Turn off to show price, photos, video and documents to everyone')
+                                            ->default(true),
                                         Toggle::make('featured')
                                             ->label('Featured Property')
                                             ->helperText('Mark this property as featured to display on homepage')
