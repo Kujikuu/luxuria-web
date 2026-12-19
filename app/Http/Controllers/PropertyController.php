@@ -107,6 +107,7 @@ class PropertyController extends Controller
 
         return Inertia::render('Properties/Show', [
             'property' => $property,
+            'shareUrl' => $meta['url'],
         ])->withViewData(['meta' => $meta]);
     }
 

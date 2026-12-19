@@ -3,6 +3,7 @@
 use App\Models\Property;
 use App\Services\PropertySeo;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia;
 
 beforeEach(function () {
     Storage::fake('public');
@@ -78,4 +79,16 @@ it('escapes a closing script tag inside the structured data', function () {
 
     $this->get(route('properties.show', $property->slug))
         ->assertDontSee('</script><script>alert(1)', false);
+});
+
+it('gives the property page a clean share link in the page language', function () {
+    $property = Property::factory()->create(['is_published' => true]);
+    $englishUrl = route('properties.show', $property->slug);
+    $arabicUrl = route('localized.properties.show', ['locale' => 'ar', 'slug' => $property->slug]);
+
+    $this->get($englishUrl.'?utm_source=instagram')
+        ->assertInertia(fn (AssertableInertia $page) => $page->where('shareUrl', $englishUrl));
+
+    $this->get($arabicUrl.'?utm_source=instagram')
+        ->assertInertia(fn (AssertableInertia $page) => $page->where('shareUrl', $arabicUrl));
 });

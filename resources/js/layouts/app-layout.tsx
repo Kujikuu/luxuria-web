@@ -7,11 +7,12 @@ interface AppLayoutProps {
     children: ReactNode;
     color?: string;
     section?: string;
+    whatsappUrl?: string;
 }
 
-export default ({ children, ...props }: AppLayoutProps) => (
+export default ({ children, whatsappUrl = CONTACT_WHATSAPP_URL, ...props }: AppLayoutProps) => (
     <AppLayoutTemplate {...props}>
         {children}
-        <WhatsAppIcon href={CONTACT_WHATSAPP_URL} />
+        <WhatsAppIcon href={whatsappUrl} />
     </AppLayoutTemplate>
 );

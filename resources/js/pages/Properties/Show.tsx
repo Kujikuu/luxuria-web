@@ -6,7 +6,7 @@ import { Text } from '@/components/Typography';
 import { useLocale, useTranslations } from '@/hooks/useLocalization';
 import { usePropertiesUnlock } from '@/hooks/usePropertiesUnlock';
 import AppLayout from '@/layouts/app-layout';
-import { CONTACT_WHATSAPP_URL } from '@/lib/contact';
+import { propertyWhatsAppUrl } from '@/lib/contact';
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     BuildingsIcon,
@@ -48,6 +48,7 @@ interface Property {
 
 interface PropertyPageProps {
     property: Property;
+    shareUrl: string;
     flash?: {
         success?: string;
         error?: string;
@@ -126,7 +127,7 @@ function InfoRow({ label, value }: { label: string; value: ReactNode }) {
     );
 }
 
-export default function PropertyPage({ property }: PropertyPageProps) {
+export default function PropertyPage({ property, shareUrl }: PropertyPageProps) {
     const { props } = usePage();
     const flash = props.flash as { success?: string; error?: string } | undefined;
     const { isUnlocked: hasUnlocked, saveUnlockStatus } = usePropertiesUnlock();
@@ -139,6 +140,7 @@ export default function PropertyPage({ property }: PropertyPageProps) {
     const description = isArabic && property.description_ar ? property.description_ar : property.description;
     const locationLabel = isArabic ? property.property_location_ar : isUrl(property.property_location) ? undefined : property.property_location;
     const pdfUrl = property.pdf ? `/storage/${property.pdf}` : null;
+    const whatsappUrl = propertyWhatsAppUrl({ title, url: shareUrl, isArabic, isProject: property.price_is_starting === true });
 
     const handleUnlock = (data: { name: string; phone: string; email: string }) => {
         saveUnlockStatus(data, property.id);
@@ -202,7 +204,7 @@ export default function PropertyPage({ property }: PropertyPageProps) {
     );
 
     return (
-        <AppLayout color="white" section="hero">
+        <AppLayout color="white" section="hero" whatsappUrl={whatsappUrl}>
             <Head title={title} />
 
             {flash?.success && <div className="fixed top-4 right-4 z-50 rounded-lg bg-green-500 px-6 py-3 text-white shadow-lg">{flash.success}</div>}
@@ -341,7 +343,7 @@ export default function PropertyPage({ property }: PropertyPageProps) {
                                 {translateOr('request_quote', 'Request a quote')}
                             </Link>
                             <a
-                                href={CONTACT_WHATSAPP_URL}
+                                href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-secondary px-5 text-base font-semibold text-secondary transition-colors hover:bg-secondary hover:text-ui-1"
